@@ -139,8 +139,8 @@ function parseCSV(t){const out=[];let row=[],f="",q=false;
 
 function initControls(){
  fill($("grp"),Object.keys(DATA));
- fill($("mah"),[...new Set(STAGE.map(r=>r[0]))],"الرابعة");
- fill($("spd"),[...new Set(STAGE.map(r=>r[1]))],"المكثفة");
+ fill($("mah"),[...new Set(STAGE.map(r=>r[0]))],"الأولى");
+ fill($("spd"),[...new Set(STAGE.map(r=>r[1]))],"الأولى");
  fill($("mon"),MONTHS,MONTHS[new Date().getMonth()]);
  $("c1").value=1;$("c2").value=1;
  onGroup();
