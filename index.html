@@ -2,21 +2,110 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e7a9c">
 <link rel="icon" href="icon.png" type="image/x-icon">
 <title>خطة الحفظ الشهرية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#1e7a9c;--light:#ddebf7;--line:#000;--bg:#f2f5f7;--ink:#1c2b33}
+:root{--teal:#1e7a9c;--teal-d:#176582;--light:#ddebf7;--line:#000;--bg:#eef3f6;--ink:#1c2b33;--mut:#6b7a82;--bd:#d9e2e7;--red:#b3372f;--grn:#2e7d32;--pad:16px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif}
-.panel{max-width:1100px;margin:16px auto;padding:16px;background:#fff;border:1px solid #d5dde2;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
-.panel label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-.panel select,.panel input{width:100%;padding:8px;font:inherit;border:1px solid #aab6bd;border-radius:6px;background:#fff}
-.panel .info{grid-column:1/-1;font-size:13px;color:#4a5b64}
-.panel button{padding:10px;font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:6px;cursor:pointer}
-.panel button:hover{background:#176582}
-#status{font-size:12px;color:#7a8a92;grid-column:1/-1}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+input,select,textarea{width:100%;padding:10px;font:inherit;font-size:16px;border:1px solid #b6c3ca;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--teal)}
+input:focus,select:focus,textarea:focus{outline:2px solid #1e7a9c55;border-color:var(--teal)}
+textarea{resize:vertical}
+.ltr{direction:ltr;text-align:right}
+
+/* ---------- الشريط العلوي والتبويبات ---------- */
+.appbar{position:sticky;top:0;z-index:30;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:10px var(--pad);padding-top:calc(10px + env(safe-area-inset-top))}
+.appbar h1{font-size:16px;margin:0;flex:1;font-weight:700}
+.sync{font-size:12px;padding:3px 10px;border-radius:99px;background:#ffffff2e;white-space:nowrap}
+.sync[data-s=ok]{background:#2e7d3290}.sync[data-s=err]{background:#b3372fd0}.sync[data-s=saving],.sync[data-s=pending]{background:#ffffff40}
+.uphone{font-size:12px;opacity:.9;direction:ltr}
+.grpbar{position:sticky;top:46px;z-index:25;background:#fff;border-bottom:1px solid var(--bd);padding:8px var(--pad);display:flex;align-items:center;gap:10px}
+.grpbar label{font-weight:700;font-size:13px;white-space:nowrap}
+.grpbar select{flex:1;min-width:0;padding:8px}
+.grpbar small{color:var(--mut);white-space:nowrap}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 8px #0001}
+.tabs button{flex:1;border:0;background:none;padding:9px 4px 8px;color:var(--mut);font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabs button span{font-size:20px;line-height:1.2}
+.tabs button[aria-selected=true]{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+main{max-width:980px;margin:0 auto;padding:14px var(--pad) 96px}
+@media(min-width:761px){
+ .tabs{position:static;box-shadow:none;border-top:0;border-bottom:1px solid var(--bd);justify-content:center;gap:6px;padding:0}
+ .tabs button{flex:0 0 auto;flex-direction:row;gap:8px;padding:12px 26px;font-size:14.5px}
+ .tabs button[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--teal)}
+ main{padding-bottom:40px}
+ #undoBar{bottom:24px}
+ .toast{bottom:90px}
+}
+
+/* ---------- كروت وعناصر ---------- */
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.grid .full{grid-column:1/-1}
+@media(min-width:761px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c5{grid-template-columns:repeat(5,1fr)}}
+.f{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.btn{padding:11px 16px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:700}
+.btn:hover{background:var(--teal-d)}
+.btn.sec{background:#fff;color:var(--teal);border:1px solid var(--teal)}.btn.sec:hover{background:#f1f8fb}
+.btn.red{background:var(--red)}.btn.red.sec{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{width:100%;padding:14px;font-size:17px}
+.btn.sm{padding:7px 12px;font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row .grow{flex:1}
+.hint{font-size:12.5px;color:#7a5a00;background:#fff6dc;border:1px solid #ecd48a;border-radius:8px;padding:8px 12px;line-height:1.7}
+.hint.info{color:#245a70;background:#e8f4f9;border-color:#bfdceb}
+.muted{color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:#1c2b33;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:90;max-width:90vw;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--bd);background:#f7fafb;border-radius:99px;padding:6px 14px;font-size:13.5px}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#undoBar{position:fixed;left:12px;right:12px;bottom:78px;max-width:520px;margin:0 auto;z-index:80;display:flex;gap:10px;align-items:center;background:#1c2b33;color:#fff;padding:9px 14px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px #0004}
+#undoBar .btn{background:#fff;color:#1c2b33}
+
+/* ---------- قائمة الطلاب ---------- */
+.shead,.srow{display:grid;grid-template-columns:38px 130px 1fr 170px 44px;gap:8px;align-items:center}
+.shead{font-size:12px;font-weight:700;color:var(--mut);padding:0 8px 6px}
+.srow{padding:8px;border-top:1px solid var(--bd)}
+.srow input[type=text],.srow input:not([type]),.srow input[type=tel]{padding:8px}
+.srow .x button{width:100%;padding:7px 0;background:#fff;color:var(--red);border:1px solid #e5b9b5;border-radius:8px}
+.srow.new{grid-template-columns:130px 1fr 170px 110px;background:#eef7e9;border:1px solid #cfe5c3;border-radius:10px;margin-bottom:10px}
+.ck{display:flex;align-items:center;justify-content:center}
+.bulkCard summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.bulkCard summary::-webkit-details-marker{display:none}
+.bulkCard summary::after{content:"▾";margin-right:auto;color:var(--mut)}
+.bulkCard[open] summary::after{content:"▴"}
+.bulkCard .body{margin-top:10px}
+#bulkInfo{flex:1;font-size:13px;color:#3d5a2f}
+@media(max-width:760px){
+ .shead{display:none}
+ .srow{grid-template-columns:36px 1fr 44px;grid-template-areas:"ck cd x" "nm nm nm" "ph ph ph";gap:6px;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;background:#fbfdfe}
+ .srow.new{grid-template-columns:1fr;grid-template-areas:"cd" "nm" "ph" "ad"}
+ .srow .ck{grid-area:ck}.srow .cd{grid-area:cd}.srow .nm{grid-area:nm}.srow .ph{grid-area:ph}.srow .x{grid-area:x}.srow .ad{grid-area:ad}
+ .srow.new .ck{display:none}
+}
+
+/* ---------- شاشة الدخول ---------- */
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:16px}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.authbox{width:100%;max-width:400px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:0 6px 24px #0001}
+.authbox h1{margin:0 0 4px;font-size:20px;color:var(--teal);text-align:center}
+.authbox p.sub{margin:0 0 14px;text-align:center;color:var(--mut);font-size:13px}
+.seg{display:flex;background:#eef3f6;border-radius:10px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:700;color:var(--mut)}
+.seg button[aria-selected=true]{background:#fff;color:var(--teal);box-shadow:0 1px 4px #0002}
+.authbox .fld{margin-bottom:12px}
+.pwwrap{position:relative}.pwwrap input{padding-left:64px}
+.pwwrap button{position:absolute;left:6px;top:6px;bottom:6px;border:0;background:#eef3f6;border-radius:6px;padding:0 10px;font-size:12.5px;color:var(--mut)}
+#aErr{color:var(--red);font-size:13.5px;min-height:20px;margin:2px 0 8px}
+
 .sheet{width:297mm;height:210mm;margin:0 auto 24px;background:#fff;padding:7mm 9mm;box-shadow:0 1px 6px #0002;overflow:hidden}
 .layout{display:grid;grid-template-columns:62mm 1fr;gap:6mm;height:100%;direction:rtl}
 .side{display:flex;flex-direction:column}
@@ -39,100 +128,81 @@ th,.lab{background:var(--light);font-weight:600}
 .t2 td,.t2 th{height:7.5mm}
 .t2 td.span{text-align:right;padding-right:3mm}
 .empty{border:0!important;background:#fff!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#mgr{max-width:1100px;margin:0 auto 16px;padding:16px;background:#fff;border:1px solid #d5dde2;border-radius:10px}
-#mgr h3{margin:0 0 8px;font-size:15px}#mgr h3 small{font-weight:400;color:#6b7a82}
-#mgr .hint{font-size:12px;color:#7a5a00;background:#fff6dc;border-radius:6px;padding:6px 10px;margin:10px 0}
-#mgr button{padding:7px 12px;font:inherit;border:0;border-radius:6px;cursor:pointer;color:#fff;background:var(--teal)}
-#mgr button.del,#mgr #gDel{background:#b3372f}
-#mgr .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
-#mgr .grow{flex:1}
-.btn2{background:#fff!important;color:var(--teal)!important;border:1px solid var(--teal)!important}
-#mgr .bulk{background:#eef7e9;border:1px solid #cfe5c3;border-radius:8px;padding:10px;margin-bottom:12px}
-#mgr .bulk b{display:block;margin-bottom:4px;font-size:14px}#mgr .bulk small{display:block;color:#5b6b52;margin-bottom:6px;line-height:1.6}
-#mgr textarea{width:100%;padding:8px;font:inherit;border:1px solid #b9cdb0;border-radius:6px;resize:vertical}
-#mgr .bulkbar{display:flex;gap:10px;align-items:center;margin-top:6px}#bulkInfo{flex:1;font-size:13px;color:#3d5a2f}
-#undoBar{display:flex;gap:10px;align-items:center;background:#1c2b33;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:14px}
-#undoBar button{background:#fff!important;color:#1c2b33!important}
-#mgr table{width:100%;border-collapse:collapse}
-#mgr td,#mgr th{border:1px solid #cfd8dc;padding:4px;font-size:13px;height:auto;background:#fff;font-weight:400}
-#mgr th{background:var(--light);font-weight:600}
-#mgr input[type=text],#mgr input:not([type]),#mgr input[type=tel]{width:100%;padding:6px;font:inherit;border:1px solid #cfd8dc;border-radius:4px}
-#mgr input[type=checkbox]{width:18px;height:18px}
-#mgr td.ck,#mgr th.ck{width:36px;text-align:center}#mgr td.x{width:44px;text-align:center}
-#mgr tr.new td{background:#eef7e9}
+.mobhint{display:none;text-align:center;font-size:12px;color:var(--mut);margin:0 0 6px}
 #sheetWrap{overflow:hidden}
-.mobhint{display:none;text-align:center;font-size:12px;color:#7a8a92;margin:0 10px 6px}
-@media (max-width:760px){
- .panel{margin:10px;padding:12px;grid-template-columns:1fr 1fr;gap:10px}
- .panel select,.panel input,#mgr input,#mgr textarea{font-size:16px!important;padding:10px}
- .panel button{padding:12px;font-size:16px;width:100%}
- #print{grid-column:1/-1}.panel .info{grid-column:1/-1}
- #manBox{flex-direction:column}
- #warn{margin:10px 10px 0!important;font-size:12px!important}
- #mgr{margin:0 10px 12px;padding:12px}
- #mgr button{padding:11px 12px;font-size:15px}
- #mgr table,#mgr tbody{display:block;width:100%}
- #mgr thead{display:none}
- #mgr tr{display:grid;grid-template-columns:36px 1fr 1fr 44px;grid-template-areas:"ck cd cd x" "nm nm nm nm" "ph ph ph ph";gap:6px;border:1px solid #cfd8dc;border-radius:8px;padding:8px;margin-bottom:10px;background:#fafcfd}
- #mgr tr.new{background:#eef7e9;grid-template-areas:"cd cd cd cd" "nm nm nm nm" "ph ph ph ph" "ad ad ad ad"}
- #mgr td{border:0!important;padding:0;width:auto!important;background:transparent!important}
- #mgr td.ck{grid-area:ck;display:flex;align-items:center}#mgr td.cd{grid-area:cd}#mgr td.nm{grid-area:nm}#mgr td.ph{grid-area:ph}#mgr td.x{grid-area:x}#mgr td.ad{grid-area:ad}
- #mgr td.x button,#mgr td.ad button{width:100%}
- .mobhint{display:block}
-}
-@media print{#sheetWrap{height:auto!important;overflow:visible}#sheet{transform:none!important}.mobhint{display:none!important}}
+@media(max-width:760px){.mobhint{display:block}}
 @page{size:A4 landscape;margin:0}
 @media print{
- body{background:#fff}.panel,.noprint{display:none!important}
- .sheet{margin:0;box-shadow:none;width:297mm;height:209mm;page-break-after:avoid}
+ html,body{background:#fff!important}
+ .noprint,#boot,#auth,.appbar,.grpbar,.tabs,.toast,.mobhint{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ #tab-students,#tab-settings{display:none!important}
+ #sheetWrap{height:auto!important;overflow:visible}
+ #sheet{transform:none!important;margin:0;box-shadow:none;width:297mm;height:209mm;page-break-after:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-<div class="noprint" id="warn" style="max-width:1100px;margin:16px auto 0;padding:10px 14px;background:#fff6dc;border:1px solid #ecd48a;border-radius:10px;font-size:13px;line-height:1.7">
- <b>تنبيه مهم:</b> بياناتك (المجموعات والطلاب) بتتحفظ <b>على المتصفح ده وعلى الجهاز ده بس</b>، من غير تسجيل دخول. لو فتحت الرابط من جهاز تاني أو متصفح تاني، أو مسحت بيانات المتصفح، مش هتلاقيها.
- الحلول: استخدم نفس الجهاز، أو اعمل <b>«تصدير نسخة احتياطية»</b> من «إدارة الطلاب» واستوردها على الجهاز التاني، أو اختار <b>«✎ كتابة يدوية»</b> من قايمة الطالب واكتب الاسم والكود بإيدك وقت الطباعة.
-</div>
-<div class="panel noprint">
- <div><label>المجموعة</label><select id="grp"></select></div>
- <div><label>الطالب</label><select id="stu"></select></div>
- <div id="manBox" hidden style="grid-column:1/-1;display:none;gap:12px"><div style="flex:2"><label>الاسم (يدوي)</label><input id="manName"></div><div style="flex:1"><label>الكود (يدوي)</label><input id="manCode"></div></div>
- <div><label>المحطة</label><select id="mah"></select></div>
- <div><label>السرعة</label><select id="spd"></select></div>
- <div><label>مجلس بداية الحفظ</label><input id="c1" type="number" min="1" value="1"></div>
- <div><label>مجلس بداية المراجعة</label><input id="c2" type="number" min="1" value="1"></div>
- <div><label>الشهر</label><select id="mon"></select></div>
- <div><button id="print">طباعة / حفظ PDF</button></div>
- <div><button id="mgrBtn" class="btn2">إدارة الطلاب</button></div>
- <div class="info" id="ginfo"></div>
- 
+<div id="boot">جارِ التحميل…</div>
+
+<!-- ====================== تسجيل الدخول ====================== -->
+<div id="auth" class="noprint" hidden>
+ <form class="authbox" id="aForm" autocomplete="on" novalidate>
+  <h1>خطة الحفظ الشهرية</h1>
+  <p class="sub">سجّل دخولك علشان بياناتك تتحفظ وتظهر على كل أجهزتك</p>
+  <div class="seg" role="tablist"><button type="button" id="aTabLogin" aria-selected="true">تسجيل الدخول</button><button type="button" id="aTabReg" aria-selected="false">إنشاء حساب</button></div>
+  <div class="fld" id="aNameW" hidden><label class="f" for="aName">الاسم (اختياري)</label><input id="aName" autocomplete="name"></div>
+  <div class="fld"><label class="f" for="aPhone">رقم التليفون</label><input id="aPhone" class="ltr" type="tel" inputmode="tel" autocomplete="username" placeholder="01xxxxxxxxx"></div>
+  <div class="fld"><label class="f" for="aPw">كلمة السر</label><div class="pwwrap"><input id="aPw" class="ltr" type="password" autocomplete="current-password"><button type="button" id="aShow">إظهار</button></div></div>
+  <div class="fld" id="aPw2W" hidden><label class="f" for="aPw2">تأكيد كلمة السر</label><input id="aPw2" class="ltr" type="password" autocomplete="new-password"></div>
+  <div class="fld" id="aCodeW" hidden><label class="f" for="aCode">كود التسجيل</label><input id="aCode" class="ltr" autocomplete="off"></div>
+  <div id="aErr" role="alert"></div>
+  <button class="btn big" id="aSubmit" type="submit">دخول</button>
+  <p class="muted" style="text-align:center;margin:12px 0 0" id="aFoot">نسيت كلمة السر؟ كلّم صاحب الصفحة علشان يمسح حسابك وتسجّل من جديد ببياناتك.</p>
+ </form>
 </div>
 
-<div id="mgr" class="noprint" hidden>
- <h3>إدارة طلاب المجموعة: <span id="mgName"></span> <small id="mgCount"></small></h3>
- <div class="row">
-  <button id="gNew">+ مجموعة جديدة</button><button id="gRen" class="btn2">تغيير اسم المجموعة</button><button id="gDel" class="del">حذف المجموعة</button>
-  <span class="grow"></span>
-  <button id="bkExp" class="btn2">تصدير نسخة احتياطية</button><button id="bkImp" class="btn2">استيراد نسخة</button><input id="bkFile" type="file" accept=".json" hidden>
- </div>
- <div class="hint" id="mgHint">التعديلات بتتحفظ على المتصفح ده بس. خد «نسخة احتياطية» من وقت للتاني علشان تقدر ترجعها أو تنقلها لجهاز تاني.</div>
- <div id="undoBar" hidden><span id="undoMsg"></span><span class="grow"></span><button id="undoBtn">↶ تراجع</button></div>
- <div class="bulk">
-  <b>إضافة عدة طلاب مرة واحدة</b>
-  <small>الصق القائمة هنا (من Excel أو Google Sheet أو واتساب)، طالب في كل سطر. الشكل: <b style="display:inline">الكود ثم الاسم ثم الهاتف</b> — أو الأسماء بس. الكود والهاتف اختياريين، والأسماء المكررة بتتجاهل.</small>
-  <textarea id="bulkTxt" rows="5" placeholder="20250530  أحمد شعبان شوقي  1155426709&#10;20250532  محمد نادر المصري&#10;علي محمود"></textarea>
-  <div class="bulkbar"><span id="bulkInfo"></span><button id="bulkAdd">إضافة للمجموعة</button></div>
- </div>
- <div class="row">
-  <label><input type="checkbox" id="selAll"> تحديد الكل</label>
-  <button id="delSel" class="del" disabled>حذف المحدد (0)</button>
-  <button id="copyList" class="btn2">نسخ القائمة</button>
- </div>
- <table><thead><tr><th class="ck"></th><th style="width:16%">الكود</th><th>الاسم</th><th style="width:20%">رقم الهاتف</th><th class="x"></th></tr></thead><tbody id="mgRows"></tbody></table>
-</div>
-<div class="mobhint noprint">معاينة الخطة مصغّرة — كبّرها بإصبعين، والطباعة بتطلع A4 كامل</div>
+<!-- ====================== التطبيق ====================== -->
+<div id="app" hidden>
+ <header class="appbar noprint">
+  <h1>📖 خطة الحفظ</h1>
+  <span class="sync" id="sync" data-s="ok" hidden></span>
+  <span class="uphone" id="uphone" hidden></span>
+ </header>
+ <div class="grpbar noprint"><label for="grp">المجموعة</label><select id="grp"></select><small id="grpCount"></small></div>
+ <nav class="tabs noprint" role="tablist">
+  <button data-tab="plan" aria-selected="true"><span>📄</span>الخطة</button>
+  <button data-tab="students" aria-selected="false"><span>👥</span>الطلاب</button>
+  <button data-tab="settings" aria-selected="false"><span>⚙️</span>الإعدادات</button>
+ </nav>
+
+ <main>
+  <!-- ========== تبويب الخطة ========== -->
+  <section id="tab-plan">
+   <div class="hint noprint" id="offline" hidden style="margin-bottom:12px">⚠ مفيش اتصال بالشيت دلوقتي. بتشتغل على آخر نسخة محفوظة، وأي تعديل هيتبعت أول ما الاتصال يرجع.</div>
+   <div class="hint noprint" id="localBanner" hidden style="margin-bottom:12px"><b>⚠ الصفحة شغالة بدون تسجيل دخول</b> لأنها لسه مش مربوطة بالشيت. أي بيانات هنا محفوظة على الجهاز ده بس. <button class="btn sm" id="goConnect" style="margin-right:8px">ربط بالشيت</button></div>
+   <div class="card noprint">
+    <h2>👤 الطالب</h2>
+    <div class="grid">
+     <div class="full"><label class="f" for="stu">اختر الطالب</label><select id="stu"></select></div>
+     <div class="full grid" id="manBox" hidden style="padding:0"><div><label class="f" for="manName">الاسم (يدوي)</label><input id="manName"></div><div><label class="f" for="manCode">الكود (يدوي)</label><input id="manCode" class="ltr"></div></div>
+    </div>
+    <div class="muted" id="ginfo" style="margin-top:8px"></div>
+   </div>
+   <div class="card noprint">
+    <h2>🗓 إعدادات الخطة</h2>
+    <div class="grid c5">
+     <div><label class="f" for="mah">المحطة</label><select id="mah"></select></div>
+     <div><label class="f" for="spd">السرعة</label><select id="spd"></select></div>
+     <div><label class="f" for="c1">مجلس بداية الحفظ</label><input id="c1" type="number" inputmode="numeric" min="1" value="1"></div>
+     <div><label class="f" for="c2">مجلس بداية المراجعة</label><input id="c2" type="number" inputmode="numeric" min="1" value="1"></div>
+     <div class="full-m"><label class="f" for="mon">الشهر</label><select id="mon"></select></div>
+    </div>
+    <div class="muted" style="margin-top:8px">مجلس المراجعة بيتغير تلقائي مع مجلس الحفظ، وتقدر تعدّله لوحده بعد كده.</div>
+   </div>
+   <button class="btn big noprint" id="print" style="margin-bottom:14px">🖨 طباعة / حفظ PDF</button>
+   <div class="mobhint noprint">معاينة الخطة مصغّرة — كبّرها بإصبعين، والطباعة بتطلع A4 كامل</div>
 <div id="sheetWrap"><div class="sheet" id="sheet">
  <div class="layout">
   <div class="side">
@@ -170,29 +240,239 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
  </div>
 </div></div>
+  </section>
+
+  <!-- ========== تبويب الطلاب ========== -->
+  <section id="tab-students" hidden class="noprint">
+   <details class="card bulkCard" id="bulkCard">
+    <summary>📋 إضافة عدة طلاب بالصق</summary>
+    <div class="body">
+     <div class="muted" style="margin-bottom:8px;line-height:1.7">الصق القائمة (من Excel أو Google Sheet أو واتساب)، طالب في كل سطر. الشكل: <b>الكود ثم الاسم ثم الهاتف</b> — أو الأسماء بس. الكود والهاتف اختياريين، والأسماء المكررة بتتجاهل.</div>
+     <textarea id="bulkTxt" rows="5" placeholder="20250530  أحمد شعبان شوقي  1155426709&#10;20250532  محمد نادر المصري&#10;علي محمود"></textarea>
+     <div class="row" style="margin-top:8px"><span id="bulkInfo"></span><button class="btn" id="bulkAdd" disabled>إضافة للمجموعة</button></div>
+    </div>
+   </details>
+   <div class="card">
+    <h2>👥 طلاب المجموعة <small id="stuCount"></small></h2>
+    <div class="row" style="margin-bottom:10px">
+     <div class="grow" style="min-width:150px"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود أو الهاتف"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+     <label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" id="selAll"> تحديد الكل</label>
+     <span class="grow"></span>
+     <button class="btn sm red sec" id="delSel" disabled>حذف المحدد (0)</button>
+     <button class="btn sm sec" id="copyList">نسخ القائمة</button>
+    </div>
+    <div class="srow new" id="newRow">
+     <div class="cd"><input id="nCode" class="ltr" placeholder="كود (اختياري)" inputmode="numeric"></div>
+     <div class="nm"><input id="nName" placeholder="اسم طالب جديد"></div>
+     <div class="ph"><input id="nPhone" class="ltr" placeholder="الهاتف (اختياري)" inputmode="tel"></div>
+     <div class="ad"><button class="btn" id="nAdd" style="width:100%">+ إضافة</button></div>
+    </div>
+    <div class="shead"><span></span><span>الكود</span><span>الاسم</span><span>الهاتف</span><span></span></div>
+    <div id="list"></div>
+    <div class="muted" id="emptyMsg" hidden style="text-align:center;padding:16px">مفيش طلاب في المجموعة دي لسه. ضيف من فوق أو الصق قائمة.</div>
+   </div>
+  </section>
+
+  <!-- ========== تبويب الإعدادات ========== -->
+  <section id="tab-settings" hidden class="noprint">
+   <div class="card">
+    <h2>🗂 المجموعات</h2>
+    <div class="chips" id="chips" style="margin-bottom:12px"></div>
+    <div class="row"><button class="btn sm" id="gNew">+ مجموعة جديدة</button><button class="btn sm sec" id="gRen">تغيير اسم المجموعة الحالية</button><button class="btn sm red sec" id="gDel">حذف المجموعة الحالية</button></div>
+   </div>
+   <div class="card" id="acctCard" hidden>
+    <h2>🔐 الحساب</h2>
+    <div class="muted" style="margin-bottom:10px">داخل بـ <b class="ltr" id="acPhone" style="display:inline-block"></b> <span id="acName"></span></div>
+    <div class="row" style="margin-bottom:12px"><button class="btn sm sec" id="syncNow">↻ تحديث من الشيت</button><span class="muted" id="syncInfo"></span></div>
+    <details><summary style="cursor:pointer;font-weight:700;margin-bottom:8px">تغيير كلمة السر</summary>
+     <div class="grid c3" style="margin-top:8px">
+      <div><label class="f" for="pwOld">الحالية</label><input id="pwOld" class="ltr" type="password" autocomplete="current-password"></div>
+      <div><label class="f" for="pwNew">الجديدة</label><input id="pwNew" class="ltr" type="password" autocomplete="new-password"></div>
+      <div><label class="f" for="pwNew2">تأكيد الجديدة</label><input id="pwNew2" class="ltr" type="password" autocomplete="new-password"></div>
+     </div>
+     <button class="btn sm" id="pwBtn" style="margin-top:10px">حفظ كلمة السر</button>
+    </details>
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+    <div class="row"><button class="btn red sec" id="logout">تسجيل الخروج</button><button class="btn sm sec" id="apiOff" hidden>فصل الربط بالشيت</button></div>
+   </div>
+   <div class="card">
+    <h2>💾 نسخة احتياطية</h2>
+    <div class="muted" style="margin-bottom:10px">نزّل نسخة من كل مجموعاتك وطلابك، أو استوردها من ملف سابق.</div>
+    <div class="row"><button class="btn sm sec" id="bkExp">تصدير نسخة احتياطية</button><button class="btn sm sec" id="bkImp">استيراد نسخة</button><input id="bkFile" type="file" accept=".json" hidden></div>
+   </div>
+   <div class="card" id="connectCard" hidden>
+    <h2>🔗 ربط بالشيت (تسجيل الدخول)</h2>
+    <div class="muted" style="margin-bottom:10px;line-height:1.7">الصق هنا رابط الـWeb App اللي طلع لك من Apps Script (بيبدأ بـ <span class="ltr" style="display:inline-block">https://script.google.com/macros/s/</span> وبينتهي بـ <span class="ltr" style="display:inline-block">/exec</span>). بعد الربط هتظهر شاشة تسجيل الدخول.</div>
+    <input id="apiUrl" class="ltr" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    <button class="btn" id="apiConnect" style="margin-top:10px">ربط</button>
+   </div>
+   <div class="card" id="localCard" hidden>
+    <h2>ℹ️ ملاحظة عن الحفظ</h2>
+    <div class="hint">بياناتك (المجموعات والطلاب) بتتحفظ <b>على المتصفح ده وعلى الجهاز ده بس</b>، من غير تسجيل دخول. لو فتحت الرابط من جهاز أو متصفح تاني، أو مسحت بيانات المتصفح، مش هتلاقيها. الحلول: استخدم نفس الجهاز، أو خد «نسخة احتياطية» واستوردها على الجهاز التاني، أو اختار «✎ كتابة يدوية» من قايمة الطالب واكتب الاسم والكود بإيدك وقت الطباعة.</div>
+   </div>
+  </section>
+ </main>
+</div>
+<div id="undoBar" class="noprint" hidden><span id="undoMsg"></span><span style="flex:1"></span><button class="btn sm" id="undoBtn">↶ تراجع</button></div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
+/* ===== رابط الـWeb App بتاع Google Apps Script =====
+   الأسهل: افتح الصفحة ← الإعدادات ← الصق الرابط في «ربط بالشيت» (من غير ما تعدّل الملف).
+   أو حطه هنا في API_URL_FILE (بيبدأ بـ https://script.google.com/macros/s/ وبينتهي بـ /exec) علشان كل اللي يفتحوا الصفحة يتوصلوا بيه.
+   فاضي في الاتنين = وضع محلي (من غير تسجيل دخول، والبيانات على الجهاز بس). */
+const API_URL_FILE = "";
+let API_URL=API_URL_FILE;try{if(!API_URL)API_URL=localStorage.getItem("plan_api_url")||""}catch(e){}
+
+const CLOUD=!!API_URL;
 const ORDINALS=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن"];
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const STAGE=[["الأولى","الأولى",1,582,582,"","","",""],["الأولى","الأولى",2,583,583,582,582,"",""],["الأولى","الأولى",3,584,584,583,583,"",""],["الأولى","الأولى",4,585,585,584,584,"",""],["الأولى","الأولى",5,586,586,585,585,"",""],["الأولى","الأولى",6,587,587,586,586,"",""],["الأولى","الأولى",7,588,588,587,587,"",""],["الأولى","الأولى",8,589,589,588,588,"",""],["الأولى","الأولى",9,590,590,589,589,582,582],["الأولى","الأولى",10,591,591,590,590,583,583],["الأولى","الأولى",11,592,592,591,591,584,584],["الأولى","الأولى",12,593,593,592,592,585,585],["الأولى","الأولى",13,594,594,593,593,586,586],["الأولى","الأولى",14,595,595,594,594,587,587],["الأولى","الأولى",15,596,596,595,595,588,588],["الأولى","الأولى",16,597,597,596,596,589,589],["الأولى","الأولى",17,598,598,597,597,582,583],["الأولى","الأولى",18,599,599,598,598,584,585],["الأولى","الأولى",19,600,600,599,599,586,587],["الأولى","الأولى",20,601,601,600,600,588,589],["الأولى","الأولى",21,602,602,601,601,590,591],["الأولى","الأولى",22,603,603,602,602,592,593],["الأولى","الأولى",23,604,604,603,603,594,595],["الأولى","الأولى",24,562,562,604,604,596,597],["الأولى","الأولى",25,563,563,562,562,582,584],["الأولى","الأولى",26,564,564,563,563,585,587],["الأولى","الأولى",27,565,565,564,564,588,590],["الأولى","الأولى",28,566,566,565,565,591,593],["الأولى","الأولى",29,567,567,566,566,594,596],["الأولى","الأولى",30,568,568,567,567,597,599],["الأولى","الأولى",31,569,569,568,568,600,602],["الأولى","الأولى",32,570,570,569,569,603,604],["الأولى","الأولى",33,571,571,570,570,582,585],["الأولى","الأولى",34,572,572,571,571,586,589],["الأولى","الأولى",35,573,573,572,572,590,593],["الأولى","الأولى",36,574,574,573,573,594,597],["الأولى","الأولى",37,575,575,574,574,598,601],["الأولى","الأولى",38,576,576,575,575,602,604],["الأولى","الأولى",39,577,577,576,576,563,566],["الأولى","الأولى",40,578,578,577,577,567,570],["الأولى","الأولى",41,579,579,578,578,582,586],["الأولى","الأولى",42,580,580,579,579,587,591],["الأولى","الأولى",43,581,581,580,580,592,596],["الأولى","الأولى",44,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الأولى","الثانية",1,582,583,"","","",""],["الأولى","الثانية",2,584,585,582,583,"",""],["الأولى","الثانية",3,586,587,584,585,"",""],["الأولى","الثانية",4,588,589,586,587,"",""],["الأولى","الثانية",5,590,591,588,589,"",""],["الأولى","الثانية",6,592,593,590,591,"",""],["الأولى","الثانية",7,594,595,592,593,"",""],["الأولى","الثانية",8,596,597,594,595,"",""],["الأولى","الثانية",9,598,599,596,597,582,583],["الأولى","الثانية",10,600,601,598,599,584,585],["الأولى","الثانية",11,602,603,600,601,586,587],["الأولى","الثانية",12,604,604,602,603,588,589],["الأولى","الثانية",13,562,563,604,604,590,591],["الأولى","الثانية",14,564,565,562,563,592,593],["الأولى","الثانية",15,566,567,564,565,594,595],["الأولى","الثانية",16,568,569,566,567,596,597],["الأولى","الثانية",17,570,571,568,569,582,585],["الأولى","الثانية",18,572,573,570,571,586,589],["الأولى","الثانية",19,574,575,572,573,590,593],["الأولى","الثانية",20,576,577,574,575,594,597],["الأولى","الثانية",21,578,579,576,577,598,601],["الأولى","الثانية",22,580,581,578,579,602,604],["الأولى","الثانية",23,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الأولى","الثالثة",1,582,584,"","","",""],["الأولى","الثالثة",2,585,587,582,584,"",""],["الأولى","الثالثة",3,588,590,585,587,"",""],["الأولى","الثالثة",4,591,593,588,590,"",""],["الأولى","الثالثة",5,594,596,591,593,"",""],["الأولى","الثالثة",6,597,599,594,596,"",""],["الأولى","الثالثة",7,600,602,597,599,"",""],["الأولى","الثالثة",8,603,604,600,602,"",""],["الأولى","الثالثة",9,562,564,603,604,582,584],["الأولى","الثالثة",10,565,567,562,564,585,587],["الأولى","الثالثة",11,568,570,565,567,588,590],["الأولى","الثالثة",12,571,573,568,570,591,593],["الأولى","الثالثة",13,574,576,571,573,594,596],["الأولى","الثالثة",14,577,579,574,576,597,599],["الأولى","الثالثة",15,580,581,577,579,600,604],["الأولى","الثالثة",16,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الأولى","المكثفة",1,"سورة النبأ","سورة التكوير","-","-","-","-"],["الأولى","المكثفة",2,"سورة الإنفطار","سورة الطارق","سورة النبأ","سورة التكوير","-","-"],["الأولى","المكثفة",3,"سورة الأعلى","سورة الضحى","سورة الإنفطار","سورة الطارق","-","-"],["الأولى","المكثفة",4,"سورة الشرح","سورة الناس","سورة الأعلى","سورة الضحى","-","-"],["الأولى","المكثفة",5,"سورة الملك","سورة القلم","سورة الشرح","سورة الناس","-","-"],["الأولى","المكثفة",6,"سورة الحاقة","سورة نوح","سورة الملك","سورة القلم","-","-"],["الأولى","المكثفة",7,"سورة الجن","سورة المدثر","سورة الحاقة","سورة نوح","-","-"],["الأولى","المكثفة",8,"سورة القيامة","سورة المرسلات","سورة الجن","سورة المدثر","-","-"],["الأولى","المكثفة",9,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثانية","الأولى",1,518,518,"","",562,566],["الثانية","الأولى",2,519,519,518,518,567,571],["الثانية","الأولى",3,520,520,519,519,572,576],["الثانية","الأولى",4,521,521,520,520,577,581],["الثانية","الأولى",5,522,522,521,521,582,586],["الثانية","الأولى",6,523,523,522,522,587,591],["الثانية","الأولى",7,524,524,523,523,592,596],["الثانية","الأولى",8,525,525,524,524,597,604],["الثانية","الأولى",9,526,526,525,525,562,566],["الثانية","الأولى",10,527,527,526,526,567,571],["الثانية","الأولى",11,528,528,527,527,572,576],["الثانية","الأولى",12,529,529,528,528,577,581],["الثانية","الأولى",13,530,530,529,529,582,586],["الثانية","الأولى",14,531,531,530,530,587,591],["الثانية","الأولى",15,532,532,531,531,592,596],["الثانية","الأولى",16,533,533,532,532,597,604],["الثانية","الأولى",17,534,534,533,533,562,566],["الثانية","الأولى",18,535,535,534,534,567,571],["الثانية","الأولى",19,536,536,535,535,572,576],["الثانية","الأولى",20,537,537,536,536,577,581],["الثانية","الأولى",21,538,538,537,537,582,586],["الثانية","الأولى",22,539,539,538,538,587,591],["الثانية","الأولى",23,540,540,539,539,592,596],["الثانية","الأولى",24,541,541,540,540,597,604],["الثانية","الأولى",25,542,542,541,541,562,566],["الثانية","الأولى",26,543,543,542,542,567,571],["الثانية","الأولى",27,544,544,543,543,572,576],["الثانية","الأولى",28,545,545,544,544,577,581],["الثانية","الأولى",29,546,546,545,545,582,586],["الثانية","الأولى",30,547,547,546,546,587,591],["الثانية","الأولى",31,548,548,547,547,592,596],["الثانية","الأولى",32,549,549,548,548,597,604],["الثانية","الأولى",33,550,550,549,549,562,566],["الثانية","الأولى",34,551,551,550,550,567,571],["الثانية","الأولى",35,552,552,551,551,572,576],["الثانية","الأولى",36,553,553,552,552,577,581],["الثانية","الأولى",37,554,554,553,553,582,586],["الثانية","الأولى",38,555,555,554,554,587,591],["الثانية","الأولى",39,556,556,555,555,592,596],["الثانية","الأولى",40,557,557,556,556,597,604],["الثانية","الأولى",41,558,558,557,557,562,566],["الثانية","الأولى",42,559,559,558,558,567,571],["الثانية","الأولى",43,560,560,559,559,572,576],["الثانية","الأولى",44,561,561,560,560,577,581],["الثانية","الأولى",45,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثانية","الثانية",1,518,519,"","",562,566],["الثانية","الثانية",2,520,521,518,519,567,571],["الثانية","الثانية",3,522,523,520,521,572,576],["الثانية","الثانية",4,524,525,522,523,577,581],["الثانية","الثانية",5,526,527,524,525,582,586],["الثانية","الثانية",6,528,529,526,527,587,591],["الثانية","الثانية",7,530,531,528,529,592,596],["الثانية","الثانية",8,532,533,530,531,597,604],["الثانية","الثانية",9,534,535,532,533,562,566],["الثانية","الثانية",10,536,537,534,535,567,571],["الثانية","الثانية",11,538,539,536,537,572,576],["الثانية","الثانية",12,540,541,538,539,577,581],["الثانية","الثانية",13,542,543,540,541,582,586],["الثانية","الثانية",14,544,545,542,543,587,591],["الثانية","الثانية",15,546,547,544,545,592,596],["الثانية","الثانية",16,548,549,546,547,597,604],["الثانية","الثانية",17,550,551,548,549,562,567],["الثانية","الثانية",18,552,553,550,551,568,573],["الثانية","الثانية",19,554,555,552,553,574,579],["الثانية","الثانية",20,556,557,554,555,580,585],["الثانية","الثانية",21,558,559,556,557,586,594],["الثانية","الثانية",22,560,561,558,559,595,604],["الثانية","الثانية",23,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثانية","الثالثة",1,518,520,"","",562,566],["الثانية","الثالثة",2,521,523,518,520,567,571],["الثانية","الثالثة",3,524,526,521,523,572,576],["الثانية","الثالثة",4,527,529,524,526,577,581],["الثانية","الثالثة",5,530,532,527,529,582,586],["الثانية","الثالثة",6,533,535,530,532,587,591],["الثانية","الثالثة",7,536,538,533,535,592,596],["الثانية","الثالثة",8,539,541,536,538,597,604],["الثانية","الثالثة",9,542,544,539,541,562,567],["الثانية","الثالثة",10,545,547,542,544,568,573],["الثانية","الثالثة",11,548,550,545,547,574,579],["الثانية","الثالثة",12,551,553,548,550,580,585],["الثانية","الثالثة",13,554,556,551,553,586,591],["الثانية","الثالثة",14,557,559,554,556,592,597],["الثانية","الثالثة",15,560,561,557,559,598,604],["الثانية","الثالثة",16,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثالثة","الأولى",1,2,2,"","",518,523],["الثالثة","الأولى",2,3,3,2,2,524,529],["الثالثة","الأولى",3,4,4,3,3,530,535],["الثالثة","الأولى",4,5,5,4,4,536,541],["الثالثة","الأولى",5,6,6,5,5,542,547],["الثالثة","الأولى",6,7,7,6,6,548,553],["الثالثة","الأولى",7,8,8,7,7,554,559],["الثالثة","الأولى",8,9,9,8,8,560,561],["الثالثة","الأولى",9,10,10,9,9,562,566],["الثالثة","الأولى",10,11,11,10,10,567,571],["الثالثة","الأولى",11,12,12,11,11,572,576],["الثالثة","الأولى",12,13,13,12,12,577,581],["الثالثة","الأولى",13,14,14,13,13,582,586],["الثالثة","الأولى",14,15,15,14,14,587,591],["الثالثة","الأولى",15,16,16,15,15,592,596],["الثالثة","الأولى",16,17,17,16,16,597,604],["الثالثة","الأولى",17,18,18,17,17,518,523],["الثالثة","الأولى",18,19,19,18,18,524,529],["الثالثة","الأولى",19,20,20,19,19,530,535],["الثالثة","الأولى",20,21,21,20,20,536,541],["الثالثة","الأولى",21,22,22,21,21,542,547],["الثالثة","الأولى",22,23,23,22,22,548,553],["الثالثة","الأولى",23,24,24,23,23,554,559],["الثالثة","الأولى",24,25,25,24,24,560,561],["الثالثة","الأولى",25,26,26,25,25,562,566],["الثالثة","الأولى",26,27,27,26,26,567,571],["الثالثة","الأولى",27,28,28,27,27,572,576],["الثالثة","الأولى",28,29,29,28,28,577,581],["الثالثة","الأولى",29,30,30,29,29,582,586],["الثالثة","الأولى",30,31,31,30,30,587,591],["الثالثة","الأولى",31,32,32,31,31,592,596],["الثالثة","الأولى",32,33,33,32,32,597,604],["الثالثة","الأولى",33,34,34,33,33,518,523],["الثالثة","الأولى",34,35,35,34,34,524,529],["الثالثة","الأولى",35,36,36,35,35,530,535],["الثالثة","الأولى",36,37,37,36,36,536,541],["الثالثة","الأولى",37,38,38,37,37,542,547],["الثالثة","الأولى",38,39,39,38,38,548,553],["الثالثة","الأولى",39,40,40,39,39,554,559],["الثالثة","الأولى",40,41,41,40,40,560,561],["الثالثة","الأولى",41,42,42,41,41,562,566],["الثالثة","الأولى",42,43,43,42,42,567,571],["الثالثة","الأولى",43,44,44,43,43,572,576],["الثالثة","الأولى",44,45,45,44,44,577,581],["الثالثة","الأولى",45,46,46,45,45,582,586],["الثالثة","الأولى",46,47,47,46,46,587,591],["الثالثة","الأولى",47,48,48,47,47,592,596],["الثالثة","الأولى",48,49,49,48,48,597,604],["الثالثة","الأولى",49,50,50,49,49,518,523],["الثالثة","الأولى",50,51,51,50,50,524,529],["الثالثة","الأولى",51,52,52,51,51,530,535],["الثالثة","الأولى",52,53,53,52,52,536,541],["الثالثة","الأولى",53,54,54,53,53,542,547],["الثالثة","الأولى",54,55,55,54,54,548,553],["الثالثة","الأولى",55,56,56,55,55,554,559],["الثالثة","الأولى",56,57,57,56,56,560,561],["الثالثة","الأولى",57,58,58,57,57,562,566],["الثالثة","الأولى",58,59,59,58,58,567,571],["الثالثة","الأولى",59,60,60,59,59,572,576],["الثالثة","الأولى",60,61,61,60,60,577,581],["الثالثة","الأولى",61,62,62,61,61,582,586],["الثالثة","الأولى",62,63,63,62,62,587,591],["الثالثة","الأولى",63,64,64,63,63,592,596],["الثالثة","الأولى",64,65,65,64,64,597,604],["الثالثة","الأولى",65,66,66,65,65,518,523],["الثالثة","الأولى",66,67,67,66,66,524,529],["الثالثة","الأولى",67,68,68,67,67,530,535],["الثالثة","الأولى",68,69,69,68,68,536,541],["الثالثة","الأولى",69,70,70,69,69,542,547],["الثالثة","الأولى",70,71,71,70,70,548,553],["الثالثة","الأولى",71,72,72,71,71,554,559],["الثالثة","الأولى",72,73,73,72,72,560,561],["الثالثة","الأولى",73,74,74,73,73,562,566],["الثالثة","الأولى",74,75,75,74,74,567,571],["الثالثة","الأولى",75,76,76,75,75,572,576],["الثالثة","الأولى",76,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثالثة","الثانية",1,2,3,"","",518,523],["الثالثة","الثانية",2,4,5,2,3,524,529],["الثالثة","الثانية",3,6,7,4,5,530,535],["الثالثة","الثانية",4,8,9,6,7,536,541],["الثالثة","الثانية",5,10,11,8,9,542,547],["الثالثة","الثانية",6,12,13,10,11,548,553],["الثالثة","الثانية",7,14,15,12,13,554,559],["الثالثة","الثانية",8,16,17,14,15,560,561],["الثالثة","الثانية",9,18,19,16,17,562,566],["الثالثة","الثانية",10,20,21,18,19,567,571],["الثالثة","الثانية",11,22,23,20,21,572,576],["الثالثة","الثانية",12,24,25,22,23,577,581],["الثالثة","الثانية",13,26,27,24,25,582,586],["الثالثة","الثانية",14,28,29,26,27,587,591],["الثالثة","الثانية",15,30,31,28,29,592,596],["الثالثة","الثانية",16,32,33,30,31,597,604],["الثالثة","الثانية",17,34,35,32,33,518,523],["الثالثة","الثانية",18,36,37,34,35,524,529],["الثالثة","الثانية",19,38,39,36,37,530,535],["الثالثة","الثانية",20,40,41,38,39,536,541],["الثالثة","الثانية",21,42,43,40,41,542,547],["الثالثة","الثانية",22,44,45,42,43,548,553],["الثالثة","الثانية",23,46,47,44,45,554,559],["الثالثة","الثانية",24,48,49,46,47,560,561],["الثالثة","الثانية",25,50,51,48,49,562,566],["الثالثة","الثانية",26,52,53,50,51,567,571],["الثالثة","الثانية",27,54,55,52,53,572,576],["الثالثة","الثانية",28,56,57,54,55,577,581],["الثالثة","الثانية",29,58,59,56,57,582,586],["الثالثة","الثانية",30,60,61,58,59,587,591],["الثالثة","الثانية",31,62,63,60,61,592,596],["الثالثة","الثانية",32,64,65,62,63,597,604],["الثالثة","الثانية",33,66,67,64,65,518,523],["الثالثة","الثانية",34,68,69,66,67,524,529],["الثالثة","الثانية",35,70,71,68,69,530,535],["الثالثة","الثانية",36,72,73,70,71,536,541],["الثالثة","الثانية",37,74,75,72,73,542,547],["الثالثة","الثانية",38,76,76,74,75,548,553],["الثالثة","الثانية",39,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثالثة","الثالثة",1,2,4,"","",518,523],["الثالثة","الثالثة",2,5,7,2,4,524,529],["الثالثة","الثالثة",3,8,10,5,7,530,535],["الثالثة","الثالثة",4,11,13,8,10,536,541],["الثالثة","الثالثة",5,14,16,11,13,542,547],["الثالثة","الثالثة",6,17,19,14,16,548,553],["الثالثة","الثالثة",7,20,22,17,19,554,559],["الثالثة","الثالثة",8,23,25,20,22,560,561],["الثالثة","الثالثة",9,26,28,23,25,562,566],["الثالثة","الثالثة",10,29,31,26,28,567,571],["الثالثة","الثالثة",11,32,34,29,31,572,576],["الثالثة","الثالثة",12,35,37,32,34,577,581],["الثالثة","الثالثة",13,38,40,35,37,582,586],["الثالثة","الثالثة",14,41,43,38,40,587,591],["الثالثة","الثالثة",15,44,46,41,43,592,596],["الثالثة","الثالثة",16,47,49,44,46,597,604],["الثالثة","الثالثة",17,50,52,47,49,518,523],["الثالثة","الثالثة",18,53,55,50,52,524,529],["الثالثة","الثالثة",19,56,58,53,55,530,535],["الثالثة","الثالثة",20,59,61,56,58,536,541],["الثالثة","الثالثة",21,62,64,59,61,542,547],["الثالثة","الثالثة",22,65,68,62,64,548,553],["الثالثة","الثالثة",23,69,72,65,68,554,559],["الثالثة","الثالثة",24,73,76,69,72,560,561],["الثالثة","الثالثة",25,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الرابعة","الأولى",1,440,440,"","",2,11],["الرابعة","الأولى",2,441,441,440,440,12,21],["الرابعة","الأولى",3,442,442,441,441,22,31],["الرابعة","الأولى",4,443,443,442,442,32,41],["الرابعة","الأولى",5,444,444,443,443,42,51],["الرابعة","الأولى",6,445,445,444,444,52,61],["الرابعة","الأولى",7,446,446,445,445,62,71],["الرابعة","الأولى",8,447,447,446,446,72,76],["الرابعة","الأولى",9,448,448,447,447,518,527],["الرابعة","الأولى",10,449,449,448,448,528,537],["الرابعة","الأولى",11,450,450,449,449,538,547],["الرابعة","الأولى",12,451,451,450,450,548,557],["الرابعة","الأولى",13,452,452,451,451,558,561],["الرابعة","الأولى",14,453,453,452,452,562,571],["الرابعة","الأولى",15,454,454,453,453,572,581],["الرابعة","الأولى",16,455,455,454,454,582,591],["الرابعة","الأولى",17,456,456,455,455,592,601],["الرابعة","الأولى",18,457,457,456,456,602,604],["الرابعة","الأولى",19,458,458,457,457,2,11],["الرابعة","الأولى",20,459,459,458,458,12,21],["الرابعة","الأولى",21,460,460,459,459,22,31],["الرابعة","الأولى",22,461,461,460,460,32,41],["الرابعة","الأولى",23,462,462,461,461,42,51],["الرابعة","الأولى",24,463,463,462,462,52,61],["الرابعة","الأولى",25,464,464,463,463,62,71],["الرابعة","الأولى",26,465,465,464,464,72,76],["الرابعة","الأولى",27,466,466,465,465,518,527],["الرابعة","الأولى",28,467,467,466,466,528,537],["الرابعة","الأولى",29,468,468,467,467,538,547],["الرابعة","الأولى",30,469,469,468,468,548,557],["الرابعة","الأولى",31,470,470,469,469,558,561],["الرابعة","الأولى",32,471,471,470,470,562,571],["الرابعة","الأولى",33,472,472,471,471,572,581],["الرابعة","الأولى",34,473,473,472,472,582,591],["الرابعة","الأولى",35,474,474,473,473,592,601],["الرابعة","الأولى",36,475,475,474,474,602,604],["الرابعة","الأولى",37,476,476,475,475,2,11],["الرابعة","الأولى",38,477,477,476,476,12,21],["الرابعة","الأولى",39,478,478,477,477,22,31],["الرابعة","الأولى",40,479,479,478,478,32,41],["الرابعة","الأولى",41,480,480,479,479,42,51],["الرابعة","الأولى",42,481,481,480,480,52,61],["الرابعة","الأولى",43,482,482,481,481,62,71],["الرابعة","الأولى",44,483,483,482,482,72,76],["الرابعة","الأولى",45,484,484,483,483,518,527],["الرابعة","الأولى",46,485,485,484,484,528,537],["الرابعة","الأولى",47,486,486,485,485,538,547],["الرابعة","الأولى",48,487,487,486,486,548,557],["الرابعة","الأولى",49,488,488,487,487,558,561],["الرابعة","الأولى",50,489,489,488,488,562,571],["الرابعة","الأولى",51,490,490,489,489,572,581],["الرابعة","الأولى",52,491,491,490,490,582,591],["الرابعة","الأولى",53,492,492,491,491,592,601],["الرابعة","الأولى",54,493,493,492,492,602,604],["الرابعة","الأولى",55,494,494,493,493,2,11],["الرابعة","الأولى",56,495,495,494,494,12,21],["الرابعة","الأولى",57,496,496,495,495,22,31],["الرابعة","الأولى",58,497,497,496,496,32,41],["الرابعة","الأولى",59,498,498,497,497,42,51],["الرابعة","الأولى",60,499,499,498,498,52,61],["الرابعة","الأولى",61,500,500,499,499,62,71],["الرابعة","الأولى",62,501,501,500,500,72,76],["الرابعة","الأولى",63,502,502,501,501,518,527],["الرابعة","الأولى",64,503,503,502,502,528,537],["الرابعة","الأولى",65,504,504,503,503,538,547],["الرابعة","الأولى",66,505,505,504,504,548,557],["الرابعة","الأولى",67,506,506,505,505,558,561],["الرابعة","الأولى",68,507,507,506,506,562,571],["الرابعة","الأولى",69,508,508,507,507,572,581],["الرابعة","الأولى",70,509,509,508,508,582,591],["الرابعة","الأولى",71,510,510,509,509,592,601],["الرابعة","الأولى",72,511,511,510,510,602,604],["الرابعة","الأولى",73,512,512,511,511,2,11],["الرابعة","الأولى",74,513,513,512,512,12,21],["الرابعة","الأولى",75,514,514,513,513,22,31],["الرابعة","الأولى",76,515,515,514,514,32,41],["الرابعة","الأولى",77,516,516,515,515,42,51],["الرابعة","الأولى",78,517,517,516,516,52,61],["الرابعة","الأولى",79,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الرابعة","الثانية",1,440,441,"","",2,11],["الرابعة","الثانية",2,442,443,440,441,12,21],["الرابعة","الثانية",3,444,445,442,443,22,31],["الرابعة","الثانية",4,446,447,444,445,32,41],["الرابعة","الثانية",5,448,449,446,447,42,51],["الرابعة","الثانية",6,450,451,448,449,52,61],["الرابعة","الثانية",7,452,453,450,451,62,71],["الرابعة","الثانية",8,454,455,452,453,72,76],["الرابعة","الثانية",9,456,457,454,455,518,527],["الرابعة","الثانية",10,458,459,456,457,528,537],["الرابعة","الثانية",11,460,461,458,459,538,547],["الرابعة","الثانية",12,462,463,460,461,548,557],["الرابعة","الثانية",13,464,465,462,463,558,561],["الرابعة","الثانية",14,466,467,464,465,562,571],["الرابعة","الثانية",15,468,469,466,467,572,581],["الرابعة","الثانية",16,470,471,468,469,582,591],["الرابعة","الثانية",17,472,473,470,471,592,601],["الرابعة","الثانية",18,474,475,472,473,602,604],["الرابعة","الثانية",19,476,477,474,475,2,11],["الرابعة","الثانية",20,478,479,476,477,12,21],["الرابعة","الثانية",21,480,481,478,479,22,31],["الرابعة","الثانية",22,482,483,480,481,32,41],["الرابعة","الثانية",23,484,485,482,483,42,51],["الرابعة","الثانية",24,486,487,484,485,52,61],["الرابعة","الثانية",25,488,489,486,487,62,71],["الرابعة","الثانية",26,490,491,488,489,72,76],["الرابعة","الثانية",27,492,493,490,491,518,527],["الرابعة","الثانية",28,494,495,492,493,528,537],["الرابعة","الثانية",29,496,497,494,495,538,547],["الرابعة","الثانية",30,498,499,496,497,548,557],["الرابعة","الثانية",31,500,501,498,499,558,561],["الرابعة","الثانية",32,502,503,500,501,562,571],["الرابعة","الثانية",33,504,505,502,503,572,581],["الرابعة","الثانية",34,506,507,504,505,582,591],["الرابعة","الثانية",35,508,509,506,507,592,601],["الرابعة","الثانية",36,510,511,508,509,602,604],["الرابعة","الثانية",37,512,513,510,511,2,11],["الرابعة","الثانية",38,514,515,512,513,12,21],["الرابعة","الثانية",39,516,517,514,515,22,31],["الرابعة","الثانية",40,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الرابعة","الثالثة",1,440,442,"","",2,11],["الرابعة","الثالثة",2,443,445,440,442,12,21],["الرابعة","الثالثة",3,446,448,443,445,22,31],["الرابعة","الثالثة",4,449,451,446,448,32,41],["الرابعة","الثالثة",5,452,454,449,451,42,51],["الرابعة","الثالثة",6,455,457,452,454,52,61],["الرابعة","الثالثة",7,458,460,455,457,62,71],["الرابعة","الثالثة",8,461,463,458,460,72,76],["الرابعة","الثالثة",9,464,466,461,463,518,527],["الرابعة","الثالثة",10,467,469,464,466,528,537],["الرابعة","الثالثة",11,470,472,467,469,538,547],["الرابعة","الثالثة",12,473,475,470,472,548,557],["الرابعة","الثالثة",13,476,478,473,475,558,561],["الرابعة","الثالثة",14,479,481,476,478,562,571],["الرابعة","الثالثة",15,482,484,479,481,572,581],["الرابعة","الثالثة",16,485,487,482,484,582,591],["الرابعة","الثالثة",17,488,490,485,487,592,601],["الرابعة","الثالثة",18,491,493,488,490,602,604],["الرابعة","الثالثة",19,494,496,491,493,2,11],["الرابعة","الثالثة",20,497,499,494,496,12,21],["الرابعة","الثالثة",21,500,502,497,499,22,31],["الرابعة","الثالثة",22,503,505,500,502,32,41],["الرابعة","الثالثة",23,506,508,503,505,42,51],["الرابعة","الثالثة",24,509,511,506,508,52,61],["الرابعة","الثالثة",25,512,514,509,511,62,71],["الرابعة","الثالثة",26,515,517,512,514,72,76],["الرابعة","الثالثة",27,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الخامسة","الأولى",1,305,305,"","",440,449],["الخامسة","الأولى",2,306,306,305,305,450,459],["الخامسة","الأولى",3,307,307,306,306,460,469],["الخامسة","الأولى",4,308,308,307,307,470,479],["الخامسة","الأولى",5,309,309,308,308,480,489],["الخامسة","الأولى",6,310,310,309,309,490,499],["الخامسة","الأولى",7,311,311,310,310,500,509],["الخامسة","الأولى",8,312,312,311,311,510,517],["الخامسة","الأولى",9,313,313,312,312,2,11],["الخامسة","الأولى",10,314,314,313,313,12,21],["الخامسة","الأولى",11,315,315,314,314,22,31],["الخامسة","الأولى",12,316,316,315,315,32,41],["الخامسة","الأولى",13,317,317,316,316,42,51],["الخامسة","الأولى",14,318,318,317,317,52,61],["الخامسة","الأولى",15,319,319,318,318,62,76],["الخامسة","الأولى",16,320,320,319,319,518,527],["الخامسة","الأولى",17,321,321,320,320,528,537],["الخامسة","الأولى",18,322,322,321,321,538,547],["الخامسة","الأولى",19,323,323,322,322,548,561],["الخامسة","الأولى",20,324,324,323,323,562,571],["الخامسة","الأولى",21,325,325,324,324,572,581],["الخامسة","الأولى",22,326,326,325,325,582,591],["الخامسة","الأولى",23,327,327,326,326,592,604],["الخامسة","الأولى",24,328,328,327,327,440,449],["الخامسة","الأولى",25,329,329,328,328,450,459],["الخامسة","الأولى",26,330,330,329,329,460,469],["الخامسة","الأولى",27,331,331,330,330,470,479],["الخامسة","الأولى",28,332,332,331,331,480,489],["الخامسة","الأولى",29,333,333,332,332,490,499],["الخامسة","الأولى",30,334,334,333,333,500,509],["الخامسة","الأولى",31,335,335,334,334,510,517],["الخامسة","الأولى",32,336,336,335,335,2,11],["الخامسة","الأولى",33,337,337,336,336,12,21],["الخامسة","الأولى",34,338,338,337,337,22,31],["الخامسة","الأولى",35,339,339,338,338,32,41],["الخامسة","الأولى",36,340,340,339,339,42,51],["الخامسة","الأولى",37,341,341,340,340,52,61],["الخامسة","الأولى",38,342,342,341,341,62,76],["الخامسة","الأولى",39,343,343,342,342,518,527],["الخامسة","الأولى",40,344,344,343,343,528,537],["الخامسة","الأولى",41,345,345,344,344,538,547],["الخامسة","الأولى",42,346,346,345,345,548,561],["الخامسة","الأولى",43,347,347,346,346,562,571],["الخامسة","الأولى",44,348,348,347,347,572,581],["الخامسة","الأولى",45,349,349,348,348,582,591],["الخامسة","الأولى",46,350,350,349,349,592,604],["الخامسة","الأولى",47,351,351,350,350,440,449],["الخامسة","الأولى",48,352,352,351,351,450,459],["الخامسة","الأولى",49,353,353,352,352,460,469],["الخامسة","الأولى",50,354,354,353,353,470,479],["الخامسة","الأولى",51,355,355,354,354,480,489],["الخامسة","الأولى",52,356,356,355,355,490,499],["الخامسة","الأولى",53,357,357,356,356,500,509],["الخامسة","الأولى",54,358,358,357,357,510,517],["الخامسة","الأولى",55,359,359,358,358,2,11],["الخامسة","الأولى",56,360,360,359,359,12,21],["الخامسة","الأولى",57,361,361,360,360,22,31],["الخامسة","الأولى",58,362,362,361,361,32,41],["الخامسة","الأولى",59,363,363,362,362,42,51],["الخامسة","الأولى",60,364,364,363,363,52,61],["الخامسة","الأولى",61,365,365,364,364,62,76],["الخامسة","الأولى",62,366,366,365,365,518,527],["الخامسة","الأولى",63,367,367,366,366,528,537],["الخامسة","الأولى",64,368,368,367,367,538,547],["الخامسة","الأولى",65,369,369,368,368,548,561],["الخامسة","الأولى",66,370,370,369,369,562,571],["الخامسة","الأولى",67,371,371,370,370,572,581],["الخامسة","الأولى",68,372,372,371,371,582,591],["الخامسة","الأولى",69,373,373,372,372,592,604],["الخامسة","الأولى",70,374,374,373,373,440,449],["الخامسة","الأولى",71,375,375,374,374,450,459],["الخامسة","الأولى",72,376,376,375,375,460,469],["الخامسة","الأولى",73,377,377,376,376,470,479],["الخامسة","الأولى",74,378,378,377,377,480,489],["الخامسة","الأولى",75,379,379,378,378,490,499],["الخامسة","الأولى",76,380,380,379,379,500,509],["الخامسة","الأولى",77,381,381,380,380,510,517],["الخامسة","الأولى",78,382,382,381,381,2,11],["الخامسة","الأولى",79,383,383,382,382,12,21],["الخامسة","الأولى",80,384,384,383,383,22,31],["الخامسة","الأولى",81,385,385,384,384,32,41],["الخامسة","الأولى",82,386,386,385,385,42,51],["الخامسة","الأولى",83,387,387,386,386,52,61],["الخامسة","الأولى",84,388,388,387,387,62,76],["الخامسة","الأولى",85,389,389,388,388,518,527],["الخامسة","الأولى",86,390,390,389,389,528,537],["الخامسة","الأولى",87,391,391,390,390,538,547],["الخامسة","الأولى",88,392,392,391,391,548,561],["الخامسة","الأولى",89,393,393,392,392,562,571],["الخامسة","الأولى",90,394,394,393,393,572,581],["الخامسة","الأولى",91,395,395,394,394,582,591],["الخامسة","الأولى",92,396,396,395,395,592,604],["الخامسة","الأولى",93,397,397,396,396,440,449],["الخامسة","الأولى",94,398,398,397,397,450,459],["الخامسة","الأولى",95,399,399,398,398,460,469],["الخامسة","الأولى",96,400,400,399,399,470,479],["الخامسة","الأولى",97,401,401,400,400,480,489],["الخامسة","الأولى",98,402,402,401,401,490,499],["الخامسة","الأولى",99,403,403,402,402,500,509],["الخامسة","الأولى",100,404,404,403,403,510,517],["الخامسة","الأولى",101,405,405,404,404,2,11],["الخامسة","الأولى",102,406,406,405,405,12,21],["الخامسة","الأولى",103,407,407,406,406,22,31],["الخامسة","الأولى",104,408,408,407,407,32,41],["الخامسة","الأولى",105,409,409,408,408,42,51],["الخامسة","الأولى",106,410,410,409,409,52,61],["الخامسة","الأولى",107,411,411,410,410,62,76],["الخامسة","الأولى",108,412,412,411,411,518,527],["الخامسة","الأولى",109,413,413,412,412,528,537],["الخامسة","الأولى",110,414,414,413,413,538,547],["الخامسة","الأولى",111,415,415,414,414,548,561],["الخامسة","الأولى",112,416,416,415,415,562,571],["الخامسة","الأولى",113,417,417,416,416,572,581],["الخامسة","الأولى",114,418,418,417,417,582,591],["الخامسة","الأولى",115,419,419,418,418,592,604],["الخامسة","الأولى",116,420,420,419,419,440,449],["الخامسة","الأولى",117,421,421,420,420,450,459],["الخامسة","الأولى",118,422,422,421,421,460,469],["الخامسة","الأولى",119,423,423,422,422,470,479],["الخامسة","الأولى",120,424,424,423,423,480,489],["الخامسة","الأولى",121,425,425,424,424,490,499],["الخامسة","الأولى",122,426,426,425,425,500,509],["الخامسة","الأولى",123,427,427,426,426,510,517],["الخامسة","الأولى",124,428,428,427,427,2,11],["الخامسة","الأولى",125,429,429,428,428,12,21],["الخامسة","الأولى",126,430,430,429,429,22,31],["الخامسة","الأولى",127,431,431,430,430,32,41],["الخامسة","الأولى",128,432,432,431,431,42,51],["الخامسة","الأولى",129,433,433,432,432,52,61],["الخامسة","الأولى",130,434,434,433,433,62,76],["الخامسة","الأولى",131,435,435,434,434,518,527],["الخامسة","الأولى",132,436,436,435,435,528,537],["الخامسة","الأولى",133,437,437,436,436,538,547],["الخامسة","الأولى",134,438,438,437,437,548,561],["الخامسة","الأولى",135,439,439,438,438,562,571],["الخامسة","الأولى",136,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الخامسة","الثانية",1,305,306,"","",440,449],["الخامسة","الثانية",2,307,308,305,306,450,459],["الخامسة","الثانية",3,309,310,307,308,460,469],["الخامسة","الثانية",4,311,312,309,310,470,479],["الخامسة","الثانية",5,313,314,311,312,480,489],["الخامسة","الثانية",6,315,316,313,314,490,499],["الخامسة","الثانية",7,317,318,315,316,500,509],["الخامسة","الثانية",8,319,320,317,318,510,517],["الخامسة","الثانية",9,321,322,319,320,2,11],["الخامسة","الثانية",10,323,324,321,322,12,21],["الخامسة","الثانية",11,325,326,323,324,22,31],["الخامسة","الثانية",12,327,328,325,326,32,41],["الخامسة","الثانية",13,329,330,327,328,42,51],["الخامسة","الثانية",14,331,332,329,330,52,61],["الخامسة","الثانية",15,333,334,331,332,62,76],["الخامسة","الثانية",16,335,336,333,334,518,527],["الخامسة","الثانية",17,337,338,335,336,528,537],["الخامسة","الثانية",18,339,340,337,338,538,547],["الخامسة","الثانية",19,341,342,339,340,548,561],["الخامسة","الثانية",20,343,344,341,342,562,571],["الخامسة","الثانية",21,345,346,343,344,572,581],["الخامسة","الثانية",22,347,348,345,346,582,591],["الخامسة","الثانية",23,349,350,347,348,592,604],["الخامسة","الثانية",24,351,352,349,350,440,449],["الخامسة","الثانية",25,353,354,351,352,450,459],["الخامسة","الثانية",26,355,356,353,354,460,469],["الخامسة","الثانية",27,357,358,355,356,470,479],["الخامسة","الثانية",28,359,360,357,358,480,489],["الخامسة","الثانية",29,361,362,359,360,490,499],["الخامسة","الثانية",30,363,364,361,362,500,509],["الخامسة","الثانية",31,365,366,363,364,510,517],["الخامسة","الثانية",32,367,368,365,366,2,11],["الخامسة","الثانية",33,369,370,367,368,12,21],["الخامسة","الثانية",34,371,372,369,370,22,31],["الخامسة","الثانية",35,373,374,371,372,32,41],["الخامسة","الثانية",36,375,376,373,374,42,51],["الخامسة","الثانية",37,377,378,375,376,52,61],["الخامسة","الثانية",38,379,380,377,378,62,76],["الخامسة","الثانية",39,381,382,379,380,518,527],["الخامسة","الثانية",40,383,384,381,382,528,537],["الخامسة","الثانية",41,385,386,383,384,538,547],["الخامسة","الثانية",42,387,388,385,386,548,561],["الخامسة","الثانية",43,389,390,387,388,562,571],["الخامسة","الثانية",44,391,392,389,390,572,581],["الخامسة","الثانية",45,393,394,391,392,582,591],["الخامسة","الثانية",46,395,396,393,394,592,604],["الخامسة","الثانية",47,397,398,395,396,440,449],["الخامسة","الثانية",48,399,400,397,398,450,459],["الخامسة","الثانية",49,401,402,399,400,460,469],["الخامسة","الثانية",50,403,404,401,402,470,479],["الخامسة","الثانية",51,405,406,403,404,480,489],["الخامسة","الثانية",52,407,408,405,406,490,499],["الخامسة","الثانية",53,409,410,407,408,500,509],["الخامسة","الثانية",54,411,412,409,410,510,517],["الخامسة","الثانية",55,413,414,411,412,2,11],["الخامسة","الثانية",56,415,416,413,414,12,21],["الخامسة","الثانية",57,417,418,415,416,22,31],["الخامسة","الثانية",58,419,420,417,418,32,41],["الخامسة","الثانية",59,421,422,419,420,42,51],["الخامسة","الثانية",60,423,424,421,422,52,61],["الخامسة","الثانية",61,425,426,423,424,62,76],["الخامسة","الثانية",62,427,428,425,426,518,527],["الخامسة","الثانية",63,429,430,427,428,528,537],["الخامسة","الثانية",64,431,432,429,430,538,547],["الخامسة","الثانية",65,433,434,431,432,548,561],["الخامسة","الثانية",66,435,436,433,434,562,571],["الخامسة","الثانية",67,437,438,435,436,572,581],["الخامسة","الثانية",68,439,439,437,438,582,591],["الخامسة","الثانية",69,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الخامسة","الثالثة",1,305,307,"","",440,449],["الخامسة","الثالثة",2,308,310,305,307,450,459],["الخامسة","الثالثة",3,311,313,308,310,460,469],["الخامسة","الثالثة",4,314,316,311,313,470,479],["الخامسة","الثالثة",5,317,319,314,316,480,489],["الخامسة","الثالثة",6,320,322,317,319,490,499],["الخامسة","الثالثة",7,323,325,320,322,500,509],["الخامسة","الثالثة",8,326,328,323,325,510,517],["الخامسة","الثالثة",9,329,331,326,328,2,11],["الخامسة","الثالثة",10,332,334,329,331,12,21],["الخامسة","الثالثة",11,335,337,332,334,22,31],["الخامسة","الثالثة",12,338,340,335,337,32,41],["الخامسة","الثالثة",13,341,343,338,340,42,51],["الخامسة","الثالثة",14,344,346,341,343,52,61],["الخامسة","الثالثة",15,347,349,344,346,62,76],["الخامسة","الثالثة",16,350,352,347,349,518,527],["الخامسة","الثالثة",17,353,355,350,352,528,537],["الخامسة","الثالثة",18,356,358,353,355,538,547],["الخامسة","الثالثة",19,359,361,356,358,548,561],["الخامسة","الثالثة",20,362,364,359,361,562,571],["الخامسة","الثالثة",21,365,367,362,364,572,581],["الخامسة","الثالثة",22,368,370,365,367,582,591],["الخامسة","الثالثة",23,371,373,368,370,592,604],["الخامسة","الثالثة",24,374,376,371,373,440,449],["الخامسة","الثالثة",25,377,379,374,376,450,459],["الخامسة","الثالثة",26,380,382,377,379,460,469],["الخامسة","الثالثة",27,383,385,380,382,470,479],["الخامسة","الثالثة",28,386,388,383,385,480,489],["الخامسة","الثالثة",29,389,391,386,388,490,499],["الخامسة","الثالثة",30,392,394,389,391,500,509],["الخامسة","الثالثة",31,395,397,392,394,510,517],["الخامسة","الثالثة",32,398,400,395,397,2,11],["الخامسة","الثالثة",33,401,403,398,400,12,21],["الخامسة","الثالثة",34,404,406,401,403,22,31],["الخامسة","الثالثة",35,407,409,404,406,32,41],["الخامسة","الثالثة",36,410,412,407,409,42,51],["الخامسة","الثالثة",37,413,415,410,412,52,61],["الخامسة","الثالثة",38,416,418,413,415,62,76],["الخامسة","الثالثة",39,419,421,416,418,518,527],["الخامسة","الثالثة",40,422,424,419,421,528,537],["الخامسة","الثالثة",41,425,427,422,424,538,547],["الخامسة","الثالثة",42,428,430,425,427,548,561],["الخامسة","الثالثة",43,431,433,428,430,562,571],["الخامسة","الثالثة",44,434,436,431,433,572,581],["الخامسة","الثالثة",45,437,439,434,436,582,591],["الخامسة","الثالثة",46,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السادسة","الأولى",1,177,177,"","",305,321],["السادسة","الأولى",2,178,178,177,177,322,338],["السادسة","الأولى",3,179,179,178,178,339,355],["السادسة","الأولى",4,180,180,179,179,356,372],["السادسة","الأولى",5,181,181,180,180,373,389],["السادسة","الأولى",6,182,182,181,181,390,406],["السادسة","الأولى",7,183,183,182,182,407,423],["السادسة","الأولى",8,184,184,183,183,424,439],["السادسة","الأولى",9,185,185,184,184,440,456],["السادسة","الأولى",10,186,186,185,185,457,473],["السادسة","الأولى",11,187,187,186,186,474,490],["السادسة","الأولى",12,188,188,187,187,491,507],["السادسة","الأولى",13,189,189,188,188,508,517],["السادسة","الأولى",14,190,190,189,189,2,18],["السادسة","الأولى",15,191,191,190,190,19,35],["السادسة","الأولى",16,192,192,191,191,36,52],["السادسة","الأولى",17,193,193,192,192,53,69],["السادسة","الأولى",18,194,194,193,193,70,76],["السادسة","الأولى",19,195,195,194,194,518,534],["السادسة","الأولى",20,196,196,195,195,535,551],["السادسة","الأولى",21,197,197,196,196,552,561],["السادسة","الأولى",22,198,198,197,197,562,578],["السادسة","الأولى",23,199,199,198,198,579,595],["السادسة","الأولى",24,200,200,199,199,596,604],["السادسة","الأولى",25,201,201,200,200,305,321],["السادسة","الأولى",26,202,202,201,201,322,338],["السادسة","الأولى",27,203,203,202,202,339,355],["السادسة","الأولى",28,204,204,203,203,356,372],["السادسة","الأولى",29,205,205,204,204,373,389],["السادسة","الأولى",30,206,206,205,205,390,406],["السادسة","الأولى",31,207,207,206,206,407,423],["السادسة","الأولى",32,208,208,207,207,424,439],["السادسة","الأولى",33,209,209,208,208,440,456],["السادسة","الأولى",34,210,210,209,209,457,473],["السادسة","الأولى",35,211,211,210,210,474,490],["السادسة","الأولى",36,212,212,211,211,491,507],["السادسة","الأولى",37,213,213,212,212,508,517],["السادسة","الأولى",38,214,214,213,213,2,18],["السادسة","الأولى",39,215,215,214,214,19,35],["السادسة","الأولى",40,216,216,215,215,36,52],["السادسة","الأولى",41,217,217,216,216,53,69],["السادسة","الأولى",42,218,218,217,217,70,76],["السادسة","الأولى",43,219,219,218,218,518,534],["السادسة","الأولى",44,220,220,219,219,535,551],["السادسة","الأولى",45,221,221,220,220,552,561],["السادسة","الأولى",46,222,222,221,221,562,578],["السادسة","الأولى",47,223,223,222,222,579,595],["السادسة","الأولى",48,224,224,223,223,596,604],["السادسة","الأولى",49,225,225,224,224,305,321],["السادسة","الأولى",50,226,226,225,225,322,338],["السادسة","الأولى",51,227,227,226,226,339,355],["السادسة","الأولى",52,228,228,227,227,356,372],["السادسة","الأولى",53,229,229,228,228,373,389],["السادسة","الأولى",54,230,230,229,229,390,406],["السادسة","الأولى",55,231,231,230,230,407,423],["السادسة","الأولى",56,232,232,231,231,424,439],["السادسة","الأولى",57,233,233,232,232,440,456],["السادسة","الأولى",58,234,234,233,233,457,473],["السادسة","الأولى",59,235,235,234,234,474,490],["السادسة","الأولى",60,236,236,235,235,491,507],["السادسة","الأولى",61,237,237,236,236,508,517],["السادسة","الأولى",62,238,238,237,237,2,18],["السادسة","الأولى",63,239,239,238,238,19,35],["السادسة","الأولى",64,240,240,239,239,36,52],["السادسة","الأولى",65,241,241,240,240,53,69],["السادسة","الأولى",66,242,242,241,241,70,76],["السادسة","الأولى",67,243,243,242,242,518,534],["السادسة","الأولى",68,244,244,243,243,535,551],["السادسة","الأولى",69,245,245,244,244,552,561],["السادسة","الأولى",70,246,246,245,245,562,578],["السادسة","الأولى",71,247,247,246,246,579,595],["السادسة","الأولى",72,248,248,247,247,596,604],["السادسة","الأولى",73,249,249,248,248,305,321],["السادسة","الأولى",74,250,250,249,249,322,338],["السادسة","الأولى",75,251,251,250,250,339,355],["السادسة","الأولى",76,252,252,251,251,356,372],["السادسة","الأولى",77,253,253,252,252,373,389],["السادسة","الأولى",78,254,254,253,253,390,406],["السادسة","الأولى",79,255,255,254,254,407,423],["السادسة","الأولى",80,256,256,255,255,424,439],["السادسة","الأولى",81,257,257,256,256,440,456],["السادسة","الأولى",82,258,258,257,257,457,473],["السادسة","الأولى",83,259,259,258,258,474,490],["السادسة","الأولى",84,260,260,259,259,491,507],["السادسة","الأولى",85,261,261,260,260,508,517],["السادسة","الأولى",86,262,262,261,261,2,18],["السادسة","الأولى",87,263,263,262,262,19,35],["السادسة","الأولى",88,264,264,263,263,36,52],["السادسة","الأولى",89,265,265,264,264,53,69],["السادسة","الأولى",90,266,266,265,265,70,76],["السادسة","الأولى",91,267,267,266,266,518,534],["السادسة","الأولى",92,268,268,267,267,535,551],["السادسة","الأولى",93,269,269,268,268,552,561],["السادسة","الأولى",94,270,270,269,269,562,578],["السادسة","الأولى",95,271,271,270,270,579,595],["السادسة","الأولى",96,272,272,271,271,596,604],["السادسة","الأولى",97,273,273,272,272,305,321],["السادسة","الأولى",98,274,274,273,273,322,338],["السادسة","الأولى",99,275,275,274,274,339,355],["السادسة","الأولى",100,276,276,275,275,356,372],["السادسة","الأولى",101,277,277,276,276,373,389],["السادسة","الأولى",102,278,278,277,277,390,406],["السادسة","الأولى",103,279,279,278,278,407,423],["السادسة","الأولى",104,280,280,279,279,424,439],["السادسة","الأولى",105,281,281,280,280,440,456],["السادسة","الأولى",106,282,282,281,281,457,473],["السادسة","الأولى",107,283,283,282,282,474,490],["السادسة","الأولى",108,284,284,283,283,491,507],["السادسة","الأولى",109,285,285,284,284,508,517],["السادسة","الأولى",110,286,286,285,285,2,18],["السادسة","الأولى",111,287,287,286,286,19,35],["السادسة","الأولى",112,288,288,287,287,36,52],["السادسة","الأولى",113,289,289,288,288,53,69],["السادسة","الأولى",114,290,290,289,289,70,76],["السادسة","الأولى",115,291,291,290,290,518,534],["السادسة","الأولى",116,292,292,291,291,535,551],["السادسة","الأولى",117,293,293,292,292,552,561],["السادسة","الأولى",118,294,294,293,293,562,578],["السادسة","الأولى",119,295,295,294,294,579,595],["السادسة","الأولى",120,296,296,295,295,596,604],["السادسة","الأولى",121,297,297,296,296,305,321],["السادسة","الأولى",122,298,298,297,297,322,338],["السادسة","الأولى",123,299,299,298,298,339,355],["السادسة","الأولى",124,300,300,299,299,356,372],["السادسة","الأولى",125,301,301,300,300,373,389],["السادسة","الأولى",126,302,302,301,301,390,406],["السادسة","الأولى",127,303,303,302,302,407,423],["السادسة","الأولى",128,304,304,303,303,424,439],["السادسة","الأولى",129,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السادسة","الثانية",1,177,178,"","",305,321],["السادسة","الثانية",2,179,180,177,178,322,338],["السادسة","الثانية",3,181,182,179,180,339,355],["السادسة","الثانية",4,183,184,181,182,356,372],["السادسة","الثانية",5,185,186,183,184,373,389],["السادسة","الثانية",6,187,188,185,186,390,406],["السادسة","الثانية",7,189,190,187,188,407,423],["السادسة","الثانية",8,191,192,189,190,424,439],["السادسة","الثانية",9,193,194,191,192,440,456],["السادسة","الثانية",10,195,196,193,194,457,473],["السادسة","الثانية",11,197,198,195,196,474,490],["السادسة","الثانية",12,199,200,197,198,491,507],["السادسة","الثانية",13,201,202,199,200,508,517],["السادسة","الثانية",14,203,204,201,202,2,18],["السادسة","الثانية",15,205,206,203,204,19,35],["السادسة","الثانية",16,207,208,205,206,36,52],["السادسة","الثانية",17,209,210,207,208,53,69],["السادسة","الثانية",18,211,212,209,210,70,76],["السادسة","الثانية",19,213,214,211,212,518,534],["السادسة","الثانية",20,215,216,213,214,535,551],["السادسة","الثانية",21,217,218,215,216,552,561],["السادسة","الثانية",22,219,220,217,218,562,578],["السادسة","الثانية",23,221,222,219,220,579,595],["السادسة","الثانية",24,223,224,221,222,596,604],["السادسة","الثانية",25,225,226,223,224,305,321],["السادسة","الثانية",26,227,228,225,226,322,338],["السادسة","الثانية",27,229,230,227,228,339,355],["السادسة","الثانية",28,231,232,229,230,356,372],["السادسة","الثانية",29,233,234,231,232,373,389],["السادسة","الثانية",30,235,236,233,234,390,406],["السادسة","الثانية",31,237,238,235,236,407,423],["السادسة","الثانية",32,239,240,237,238,424,439],["السادسة","الثانية",33,241,242,239,240,440,456],["السادسة","الثانية",34,243,244,241,242,457,473],["السادسة","الثانية",35,245,246,243,244,474,490],["السادسة","الثانية",36,247,248,245,246,491,507],["السادسة","الثانية",37,249,250,247,248,508,517],["السادسة","الثانية",38,251,252,249,250,2,18],["السادسة","الثانية",39,253,254,251,252,19,35],["السادسة","الثانية",40,255,256,253,254,36,52],["السادسة","الثانية",41,257,258,255,256,53,69],["السادسة","الثانية",42,259,260,257,258,70,76],["السادسة","الثانية",43,261,262,259,260,518,534],["السادسة","الثانية",44,263,264,261,262,535,551],["السادسة","الثانية",45,265,266,263,264,552,561],["السادسة","الثانية",46,267,268,265,266,562,578],["السادسة","الثانية",47,269,270,267,268,579,595],["السادسة","الثانية",48,271,272,269,270,596,604],["السادسة","الثانية",49,273,274,271,272,305,321],["السادسة","الثانية",50,275,276,273,274,322,338],["السادسة","الثانية",51,277,278,275,276,339,355],["السادسة","الثانية",52,279,280,277,278,356,372],["السادسة","الثانية",53,281,282,279,280,373,389],["السادسة","الثانية",54,283,284,281,282,390,406],["السادسة","الثانية",55,285,286,283,284,407,423],["السادسة","الثانية",56,287,288,285,286,424,439],["السادسة","الثانية",57,289,290,287,288,440,456],["السادسة","الثانية",58,291,292,289,290,457,473],["السادسة","الثانية",59,293,294,291,292,474,490],["السادسة","الثانية",60,295,296,293,294,491,507],["السادسة","الثانية",61,297,298,295,296,508,517],["السادسة","الثانية",62,299,300,297,298,2,18],["السادسة","الثانية",63,301,302,299,300,19,35],["السادسة","الثانية",64,303,304,301,302,36,52],["السادسة","الثانية",65,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السادسة","الثالثة",1,177,179,"","",305,321],["السادسة","الثالثة",2,180,182,177,179,322,338],["السادسة","الثالثة",3,183,185,180,182,339,355],["السادسة","الثالثة",4,186,188,183,185,356,372],["السادسة","الثالثة",5,189,191,186,188,373,389],["السادسة","الثالثة",6,192,194,189,191,390,406],["السادسة","الثالثة",7,195,197,192,194,407,423],["السادسة","الثالثة",8,198,200,195,197,424,439],["السادسة","الثالثة",9,201,203,198,200,440,456],["السادسة","الثالثة",10,204,206,201,203,457,473],["السادسة","الثالثة",11,207,209,204,206,474,490],["السادسة","الثالثة",12,210,212,207,209,491,507],["السادسة","الثالثة",13,213,215,210,212,508,517],["السادسة","الثالثة",14,216,218,213,215,2,18],["السادسة","الثالثة",15,219,221,216,218,19,35],["السادسة","الثالثة",16,222,224,219,221,36,52],["السادسة","الثالثة",17,225,227,222,224,53,69],["السادسة","الثالثة",18,228,230,225,227,70,76],["السادسة","الثالثة",19,231,233,228,230,518,534],["السادسة","الثالثة",20,234,236,231,233,535,551],["السادسة","الثالثة",21,237,239,234,236,552,561],["السادسة","الثالثة",22,240,242,237,239,562,578],["السادسة","الثالثة",23,243,245,240,242,579,595],["السادسة","الثالثة",24,246,248,243,245,596,604],["السادسة","الثالثة",25,249,251,246,248,305,321],["السادسة","الثالثة",26,252,254,249,251,322,338],["السادسة","الثالثة",27,255,257,252,254,339,355],["السادسة","الثالثة",28,258,260,255,257,356,372],["السادسة","الثالثة",29,261,263,258,260,373,389],["السادسة","الثالثة",30,264,266,261,263,390,406],["السادسة","الثالثة",31,267,269,264,266,407,423],["السادسة","الثالثة",32,270,272,267,269,424,439],["السادسة","الثالثة",33,273,275,270,272,440,456],["السادسة","الثالثة",34,276,278,273,275,457,473],["السادسة","الثالثة",35,279,281,276,278,474,490],["السادسة","الثالثة",36,282,284,279,281,491,507],["السادسة","الثالثة",37,285,287,282,284,508,517],["السادسة","الثالثة",38,288,290,285,287,2,18],["السادسة","الثالثة",39,291,293,288,290,19,35],["السادسة","الثالثة",40,294,296,291,293,36,52],["السادسة","الثالثة",41,297,299,294,296,53,69],["السادسة","الثالثة",42,300,302,297,299,70,76],["السادسة","الثالثة",43,303,304,300,302,518,534],["السادسة","الثالثة",44,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السابعة","الأولى",1,77,77,"","",177,193],["السابعة","الأولى",2,78,78,77,77,194,210],["السابعة","الأولى",3,79,79,78,78,211,227],["السابعة","الأولى",4,80,80,79,79,228,244],["السابعة","الأولى",5,81,81,80,80,245,261],["السابعة","الأولى",6,82,82,81,81,262,278],["السابعة","الأولى",7,83,83,82,82,279,295],["السابعة","الأولى",8,84,84,83,83,296,304],["السابعة","الأولى",9,85,85,84,84,305,321],["السابعة","الأولى",10,86,86,85,85,322,338],["السابعة","الأولى",11,87,87,86,86,339,355],["السابعة","الأولى",12,88,88,87,87,356,372],["السابعة","الأولى",13,89,89,88,88,373,389],["السابعة","الأولى",14,90,90,89,89,390,406],["السابعة","الأولى",15,91,91,90,90,407,423],["السابعة","الأولى",16,92,92,91,91,424,439],["السابعة","الأولى",17,93,93,92,92,440,456],["السابعة","الأولى",18,94,94,93,93,457,473],["السابعة","الأولى",19,95,95,94,94,474,490],["السابعة","الأولى",20,96,96,95,95,491,507],["السابعة","الأولى",21,97,97,96,96,508,517],["السابعة","الأولى",22,98,98,97,97,2,18],["السابعة","الأولى",23,99,99,98,98,19,35],["السابعة","الأولى",24,100,100,99,99,36,52],["السابعة","الأولى",25,101,101,100,100,53,69],["السابعة","الأولى",26,102,102,101,101,70,76],["السابعة","الأولى",27,103,103,102,102,518,534],["السابعة","الأولى",28,104,104,103,103,535,551],["السابعة","الأولى",29,105,105,104,104,552,561],["السابعة","الأولى",30,106,106,105,105,562,578],["السابعة","الأولى",31,107,107,106,106,579,595],["السابعة","الأولى",32,108,108,107,107,596,604],["السابعة","الأولى",33,109,109,108,108,177,193],["السابعة","الأولى",34,110,110,109,109,194,210],["السابعة","الأولى",35,111,111,110,110,211,227],["السابعة","الأولى",36,112,112,111,111,228,244],["السابعة","الأولى",37,113,113,112,112,245,261],["السابعة","الأولى",38,114,114,113,113,262,278],["السابعة","الأولى",39,115,115,114,114,279,295],["السابعة","الأولى",40,116,116,115,115,296,304],["السابعة","الأولى",41,117,117,116,116,305,321],["السابعة","الأولى",42,118,118,117,117,322,338],["السابعة","الأولى",43,119,119,118,118,339,355],["السابعة","الأولى",44,120,120,119,119,356,372],["السابعة","الأولى",45,121,121,120,120,373,389],["السابعة","الأولى",46,122,122,121,121,390,406],["السابعة","الأولى",47,123,123,122,122,407,423],["السابعة","الأولى",48,124,124,123,123,424,439],["السابعة","الأولى",49,125,125,124,124,440,456],["السابعة","الأولى",50,126,126,125,125,457,473],["السابعة","الأولى",51,127,127,126,126,474,490],["السابعة","الأولى",52,128,128,127,127,491,507],["السابعة","الأولى",53,129,129,128,128,508,517],["السابعة","الأولى",54,130,130,129,129,2,18],["السابعة","الأولى",55,131,131,130,130,19,35],["السابعة","الأولى",56,132,132,131,131,36,52],["السابعة","الأولى",57,133,133,132,132,53,69],["السابعة","الأولى",58,134,134,133,133,70,76],["السابعة","الأولى",59,135,135,134,134,518,534],["السابعة","الأولى",60,136,136,135,135,535,551],["السابعة","الأولى",61,137,137,136,136,552,561],["السابعة","الأولى",62,138,138,137,137,562,578],["السابعة","الأولى",63,139,139,138,138,579,595],["السابعة","الأولى",64,140,140,139,139,596,604],["السابعة","الأولى",65,141,141,140,140,177,193],["السابعة","الأولى",66,142,142,141,141,194,210],["السابعة","الأولى",67,143,143,142,142,211,227],["السابعة","الأولى",68,144,144,143,143,228,244],["السابعة","الأولى",69,145,145,144,144,245,261],["السابعة","الأولى",70,146,146,145,145,262,278],["السابعة","الأولى",71,147,147,146,146,279,295],["السابعة","الأولى",72,148,148,147,147,296,304],["السابعة","الأولى",73,149,149,148,148,305,321],["السابعة","الأولى",74,150,150,149,149,322,338],["السابعة","الأولى",75,151,151,150,150,339,355],["السابعة","الأولى",76,152,152,151,151,356,372],["السابعة","الأولى",77,153,153,152,152,373,389],["السابعة","الأولى",78,154,154,153,153,390,406],["السابعة","الأولى",79,155,155,154,154,407,423],["السابعة","الأولى",80,156,156,155,155,424,439],["السابعة","الأولى",81,157,157,156,156,440,456],["السابعة","الأولى",82,158,158,157,157,457,473],["السابعة","الأولى",83,159,159,158,158,474,490],["السابعة","الأولى",84,160,160,159,159,491,507],["السابعة","الأولى",85,161,161,160,160,508,517],["السابعة","الأولى",86,162,162,161,161,2,18],["السابعة","الأولى",87,163,163,162,162,19,35],["السابعة","الأولى",88,164,164,163,163,36,52],["السابعة","الأولى",89,165,165,164,164,53,69],["السابعة","الأولى",90,166,166,165,165,70,76],["السابعة","الأولى",91,167,167,166,166,518,534],["السابعة","الأولى",92,168,168,167,167,535,551],["السابعة","الأولى",93,169,169,168,168,552,561],["السابعة","الأولى",94,170,170,169,169,562,578],["السابعة","الأولى",95,171,171,170,170,579,595],["السابعة","الأولى",96,172,172,171,171,596,604],["السابعة","الأولى",97,173,173,172,172,177,193],["السابعة","الأولى",98,174,174,173,173,194,210],["السابعة","الأولى",99,175,175,174,174,211,227],["السابعة","الأولى",100,176,176,175,175,228,244],["السابعة","الأولى",101,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السابعة","الثانية",1,77,78,"","",177,193],["السابعة","الثانية",2,79,80,77,78,194,210],["السابعة","الثانية",3,81,82,79,80,211,227],["السابعة","الثانية",4,83,84,81,82,228,244],["السابعة","الثانية",5,85,86,83,84,245,261],["السابعة","الثانية",6,87,88,85,86,262,278],["السابعة","الثانية",7,89,90,87,88,279,295],["السابعة","الثانية",8,91,92,89,90,296,304],["السابعة","الثانية",9,93,94,91,92,305,321],["السابعة","الثانية",10,95,96,93,94,322,338],["السابعة","الثانية",11,97,98,95,96,339,355],["السابعة","الثانية",12,99,100,97,98,356,372],["السابعة","الثانية",13,101,102,99,100,373,389],["السابعة","الثانية",14,103,104,101,102,390,406],["السابعة","الثانية",15,105,106,103,104,407,423],["السابعة","الثانية",16,107,108,105,106,424,439],["السابعة","الثانية",17,109,110,107,108,440,456],["السابعة","الثانية",18,111,112,109,110,457,473],["السابعة","الثانية",19,113,114,111,112,474,490],["السابعة","الثانية",20,115,116,113,114,491,507],["السابعة","الثانية",21,117,118,115,116,508,517],["السابعة","الثانية",22,119,120,117,118,2,18],["السابعة","الثانية",23,121,122,119,120,19,35],["السابعة","الثانية",24,123,124,121,122,36,52],["السابعة","الثانية",25,125,126,123,124,53,69],["السابعة","الثانية",26,127,128,125,126,70,76],["السابعة","الثانية",27,129,130,127,128,518,534],["السابعة","الثانية",28,131,132,129,130,535,551],["السابعة","الثانية",29,133,134,131,132,552,561],["السابعة","الثانية",30,135,136,133,134,562,578],["السابعة","الثانية",31,137,138,135,136,579,595],["السابعة","الثانية",32,139,140,137,138,596,604],["السابعة","الثانية",33,141,142,139,140,177,193],["السابعة","الثانية",34,143,144,141,142,194,210],["السابعة","الثانية",35,145,146,143,144,211,227],["السابعة","الثانية",36,147,148,145,146,228,244],["السابعة","الثانية",37,149,150,147,148,245,261],["السابعة","الثانية",38,151,152,149,150,262,278],["السابعة","الثانية",39,153,154,151,152,279,295],["السابعة","الثانية",40,155,156,153,154,296,304],["السابعة","الثانية",41,157,158,155,156,305,321],["السابعة","الثانية",42,159,160,157,158,322,338],["السابعة","الثانية",43,161,162,159,160,339,355],["السابعة","الثانية",44,163,164,161,162,356,372],["السابعة","الثانية",45,165,166,163,164,373,389],["السابعة","الثانية",46,167,168,165,166,390,406],["السابعة","الثانية",47,169,170,167,168,407,423],["السابعة","الثانية",48,171,172,169,170,424,439],["السابعة","الثانية",49,173,174,171,172,440,456],["السابعة","الثانية",50,175,176,173,174,457,473],["السابعة","الثانية",51,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السابعة","الثالثة",1,77,79,"","",177,193],["السابعة","الثالثة",2,80,82,77,79,194,210],["السابعة","الثالثة",3,83,85,80,82,211,227],["السابعة","الثالثة",4,86,88,83,85,228,244],["السابعة","الثالثة",5,89,91,86,88,245,261],["السابعة","الثالثة",6,92,94,89,91,262,278],["السابعة","الثالثة",7,95,97,92,94,279,295],["السابعة","الثالثة",8,98,100,95,97,296,304],["السابعة","الثالثة",9,101,103,98,100,305,321],["السابعة","الثالثة",10,104,106,101,103,322,338],["السابعة","الثالثة",11,107,109,104,106,339,355],["السابعة","الثالثة",12,110,112,107,109,356,372],["السابعة","الثالثة",13,113,115,110,112,373,389],["السابعة","الثالثة",14,116,118,113,115,390,406],["السابعة","الثالثة",15,119,121,116,118,407,423],["السابعة","الثالثة",16,122,124,119,121,424,439],["السابعة","الثالثة",17,125,127,122,124,440,456],["السابعة","الثالثة",18,128,130,125,127,457,473],["السابعة","الثالثة",19,131,133,128,130,474,490],["السابعة","الثالثة",20,134,136,131,133,491,507],["السابعة","الثالثة",21,137,139,134,136,508,517],["السابعة","الثالثة",22,140,142,137,139,2,18],["السابعة","الثالثة",23,143,145,140,142,19,35],["السابعة","الثالثة",24,146,148,143,145,36,52],["السابعة","الثالثة",25,149,151,146,148,53,69],["السابعة","الثالثة",26,152,154,149,151,70,76],["السابعة","الثالثة",27,155,157,152,154,518,534],["السابعة","الثالثة",28,158,160,155,157,535,551],["السابعة","الثالثة",29,161,163,158,160,552,561],["السابعة","الثالثة",30,164,166,161,163,562,578],["السابعة","الثالثة",31,167,169,164,166,579,595],["السابعة","الثالثة",32,170,172,167,169,596,604],["السابعة","الثالثة",33,173,175,170,172,177,193],["السابعة","الثالثة",34,176,176,173,175,194,210],["السابعة","الثالثة",35,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثانية","المكثفة",1,"سورة ق"," سورة الذاريات","-","-","سورة الملك","سورة القلم"],["الثانية","المكثفة",2," سورة الطور","سورة النجم","سورة ق"," سورة الذاريات","سورة الحاقة","سورة نوح"],["الثانية","المكثفة",3,"سورة القمر","سورة الرحمن"," سورة الطور","سورة النجم","سورة الجن","سورة المدثر"],["الثانية","المكثفة",4,"سورة الواقعة","سورة الحديد","سورة القمر","سورة الرحمن","سورة القيامة","سورة المرسلات"],["الثانية","المكثفة",5,"سورة المجادلة","سورة الحشر","سورة الواقعة","سورة الحديد","سورة النبأ","سورة التكوير"],["الثانية","المكثفة",6,"سورة الممتحنة","سورة الصف","سورة المجادلة","سورة الحشر","سورة الإنفطار","سورة الطارق"],["الثانية","المكثفة",7,"سورة الجمعة","سورة التغابن","سورة الممتحنة","سورة الصف","سورة الأعلى","سورة الضحى"],["الثانية","المكثفة",8,"سورة الطلاق","سورة التحريم","سورة الجمعة","سورة التغابن","سورة الشرح","سورة الناس"],["الثانية","المكثفة",9,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الثالثة","المكثفة",1,"أول سورة البقرة","الآية (43) من سورة البقرة","-","-","سورة الملك","سورة القلم"],["الثالثة","المكثفة",2,"الآية (44) من سورة البقرة","الآية (74) من نفس السورة","الآية (1) من سورة البقرة","الآية (43) من سورة البقرة","سورة الحاقة","سورة نوح"],["الثالثة","المكثفة",3,"الآية (75) من سورة البقرة","الآية (105) من نفس السورة","الآية (44) من سورة البقرة","الآية (74) من نفس السورة","سورة الجن","سورة المدثر"],["الثالثة","المكثفة",4,"الآية (106) من سورة البقرة","الآية (141) من نفس السورة","الآية (75) من سورة البقرة","الآية (105) من نفس السورة","سورة القيامة","سورة المرسلات"],["الثالثة","المكثفة",5,"الآية (142) من سورة البقرة","الآية (176) من نفس السورة","الآية (106) من سورة البقرة","الآية (141) من نفس السورة","سورة النبأ","سورة الطارق"],["الثالثة","المكثفة",6,"الآية (177) من سورة البقرة","الآية (202) من نفس السورة","الآية (142) من سورة البقرة","الآية (176) من نفس السورة","سورة الأعلى","سورة الناس"],["الثالثة","المكثفة",7,"الآية (203) من سورة البقرة","الآية (232) من نفس السورة","الآية (177) من سورة البقرة","الآية (202) من نفس السورة","سورة ق"," سورة الذاريات"],["الثالثة","المكثفة",8,"الآية (233) من سورة البقرة","الآية (252) من نفس السورة","الآية (203) من سورة البقرة","الآية (232) من نفس السورة"," سورة الطور","سورة النجم"],["الثالثة","المكثفة",9,"الآية (253) من سورة البقرة","حتى آخر نفس السورة","الآية (233) من سورة البقرة","الآية (252) من نفس السورة","سورة القمر","سورة الرحمن"],["الثالثة","المكثفة",10,"أول سورة آل عمران","حتى الآية (51) من نفس السورة","الآية (253) من سورة البقرة","حتى آخر نفس السورة","سورة الواقعة","سورة الحديد"],["الثالثة","المكثفة",11,"الآية (52) من سورة آل عمران","الآية (92) من نفس السورة","أول سورة آل عمران","حتى الآية (51) من نفس السورة","سورة المجادلة","سورة الحشر"],["الثالثة","المكثفة",12,"الآية (93) من سورة آل عمران","الآية (132) من نفس السورة","الآية (52) من سورة آل عمران","الآية (92) من نفس السورة","سورة الممتحنة","سورة الصف"],["الثالثة","المكثفة",13,"الآية (133) من سورة آل عمران","الآية (170) من نفس السورة","الآية (93) من سورة آل عمران","الآية (132) من نفس السورة","سورة الجمعة","سورة التغابن"],["الثالثة","المكثفة",14,"الآية (171) من سورة آل عمران","حتى آخر نفس السورة","الآية (133) من سورة آل عمران","الآية (170) من نفس السورة","سورة الطلاق","سورة التحريم"],["الثالثة","المكثفة",15,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الرابعة","المكثفة",1,"سورة يس","سورة يس","-","-","سورة الملك","سورة نوح"],["الرابعة","المكثفة",2,"سورة الصافات","سورة الصافات","سورة يس","سورة يس","سورة الجن","سورة المرسلات"],["الرابعة","المكثفة",3,"سورة ص","سورة ص","سورة الصافات","سورة الصافات","سورة النبأ","سورة الناس"],["الرابعة","المكثفة",4,"أول سورة الزمر","الآية (31) من نفس السورة","سورة ص","سورة ص","سورة ق","سورة النجم"],["الرابعة","المكثفة",5,"الآية (32) من سورة الزمر","حتى آخر نفس السورة","الآية (1) من سورة الزمر","الآية (31) من نفس السورة","سورة القمر","سورة الحديد"],["الرابعة","المكثفة",6,"أول سورة غافر","الآية (40) من نفس السورة","الآية (32) من سورة الزمر","حتى آخر نفس السورة","سورة المجادلة","سورة الصف"],["الرابعة","المكثفة",7,"الآية (41) من نفس السورة","حتى آخر نفس السورة","الآية (1) من سورة غافر","الآية (40) من نفس السورة","سورة الجمعة","سورة التحريم"],["الرابعة","المكثفة",8,"سورة فصلت","سورة فصلت","الآية (41) من نفس السورة","حتى آخر نفس السورة","الآية (1) من سورة البقرة","الآية (74) من نفس السورة"],["الرابعة","المكثفة",9,"سورة الشورى","سورة الشورى","سورة فصلت","سورة فصلت","الآية (75) من سورة البقرة","الآية (141) من نفس السورة"],["الرابعة","المكثفة",10,"سورة الزخرف","سورة الزخرف","سورة الشورى","سورة الشورى","الآية (142) من سورة البقرة","الآية (202) من نفس السورة"],["الرابعة","المكثفة",11,"سورة الدخان","سورة الجاثية","سورة الزخرف","سورة الزخرف","الآية (203) من سورة البقرة","الآية (252) من نفس السورة"],["الرابعة","المكثفة",12,"سورة الأحقاف","سورة الأحقاف","سورة الدخان","سورة الجاثية","الآية (253) من سورة البقرة","حتى الآية (51) من سورة آل عمران"],["الرابعة","المكثفة",13,"سورة محمد","سورة محمد","سورة الأحقاف","سورة الأحقاف","الآية (52) من سورة آل عمران","الآية (132) من نفس السورة"],["الرابعة","المكثفة",14,"سورة الفتح","سورة الحجرات","سورة محمد","سورة محمد","الآية (133) من سورة آل عمران","حتى آخر نفس السورة"],["الرابعة","المكثفة",15,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["الخامسة","المكثفة",1,"سورة مريم","سورة مريم","-","-","سورة الملك","سورة نوح"],["الخامسة","المكثفة",2,"أول سورة طه","الآية (82) من نفس السورة","سورة مريم","سورة مريم","سورة الجن","سورة المرسلات"],["الخامسة","المكثفة",3,"الآية (83) من سورة طه"," آخر نفس السورة","أول سورة طه","الآية (82) من نفس السورة","سورة النبأ","سورة الطارق"],["الخامسة","المكثفة",4,"أول سورة الأنبياء","الآية (50) من نفس السورة","الآية (83) من سورة طه"," آخر نفس السورة","سورة الأعلى","سورة الناس"],["الخامسة","المكثفة",5,"الآية (51) من سورة الأنبياء","آخر نفس السورة","أول سورة الأنبياء","الآية (50) من نفس السورة","سورة ق","سورة النجم"],["الخامسة","المكثفة",6,"أول سورة الحج","الآية (37) من نفس السورة","الآية (51) من سورة الأنبياء","آخر نفس السورة","سورة القمر","سورة الحديد"],["الخامسة","المكثفة",7,"الآية (38) من سورة الحج","آخر نفس السورة","أول سورة الحج","الآية (37) من نفس السورة","سورة المجادلة","سورة الصف"],["الخامسة","المكثفة",8,"سورة المؤمنون","سورة المؤمنون","الآية (38) من سورة الحج","آخر نفس السورة","سورة الجمعة","سورة التحريم"],["الخامسة","المكثفة",9,"أول سورة النور","الآية (34) من نفس السورة","سورة المؤمنون","سورة المؤمنون","الآية (1) من سورة البقرة","الآية (74) من نفس السورة"],["الخامسة","المكثفة",10,"الآية (35) من سورة النور","آخر نفس السورة","أول سورة النور","الآية (34) من نفس السورة","الآية (75) من سورة البقرة","الآية (141) من نفس السورة"],["الخامسة","المكثفة",11,"سورة الفرقان","سورة الفرقان","الآية (35) من سورة النور","آخر نفس السورة","الآية (142) من سورة البقرة","الآية (202) من نفس السورة"],["الخامسة","المكثفة",12,"أول سورة الشعراء","الآية (110) من نفس السورة","سورة الفرقان","سورة الفرقان","الآية (203) من سورة البقرة","الآية (252) من نفس السورة"],["الخامسة","المكثفة",13,"الآية (111) من سورة الشعراء","آخر نفس السورة","أول سورة الشعراء","الآية (110) من نفس السورة","الآية (253) من سورة البقرة","حتى الآية (51) من سورة آل عمران"],["الخامسة","المكثفة",14,"سورة النمل","سورة النمل","الآية (111) من سورة الشعراء","آخر نفس السورة","الآية (52) من سورة آل عمران","الآية (132) من نفس السورة"],["الخامسة","المكثفة",15,"أول سورة القصص","الآية (50) من نفس السورة","سورة النمل","سورة النمل","الآية (133) من سورة آل عمران","حتى آخر نفس السورة"],["الخامسة","المكثفة",16,"الآية (51) من سورة القصص","آخر نفس السورة.","أول سورة القصص","الآية (50) من نفس السورة","سورة يس","سورة الصافات"],["الخامسة","المكثفة",17,"سورة العنكبوت","سورة العنكبوت","الآية (51) من سورة القصص","آخر نفس السورة.","سورة ص","سورة الزمر"],["الخامسة","المكثفة",18,"سورة الروم","سورة الروم","سورة العنكبوت","سورة العنكبوت","سورة غافر","سورة غافر"],["الخامسة","المكثفة",19,"سورة لقمان","سورة السجدة","سورة الروم","سورة الروم","سورة فصلت","سورة الشورى"],["الخامسة","المكثفة",20,"أول سورة الأحزاب","الآية (30) من نفس السورة","سورة لقمان","سورة السجدة","سورة الزخرف","سورة الجاثية"],["الخامسة","المكثفة",21,"الآية (31) من سورة الأحزاب","آخر نفس السورة.","أول سورة الأحزاب","الآية (30) من نفس السورة","سورة الدخان","سورة الحجرات"],["الخامسة","المكثفة",22,"سورة سبأ","سورة سبأ","سورة مريم","سورة الفرقان","-","-"],["الخامسة","المكثفة",23,"سورة فاطر","سورة فاطر","سورة الشعراء","سورة سبأ","-","-"],["الخامسة","المكثفة",24,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السادسة","المكثفة",1,"أول سورة الأنفال","الآية (40) من نفس السورة","-","-","سورة الملك","سورة المرسلات"],["السادسة","المكثفة",2,"الآية (41) من سورة الأنفال","آخر نفس السورة","أول سورة الأنفال","الآية (40) من نفس السورة","سورة النبأ","سورة الناس"],["السادسة","المكثفة",3,"أول سورة التوبة","الآية (33) من نفس السورة","الآية (41) من سورة الأنفال","آخر نفس السورة","سورة ق","سورة الرحمن"],["السادسة","المكثفة",4,"الآية (34) من سورة التوبة","الآية (59) من نفس السورة","أول سورة التوبة","الآية (33) من نفس السورة","سورة الواقعة","سورة الصف"],["السادسة","المكثفة",5,"الآية (60) من سورة التوبة","الآية (92) من نفس السورة","الآية (34) من سورة التوبة","الآية (59) من نفس السورة","سورة الجمعة","سورة التحريم"],["السادسة","المكثفة",6,"الآية (93) من سورة التوبة","آخر نفس السورة","الآية (60) من سورة التوبة","الآية (92) من نفس السورة","أول سورة البقرة","الآية (105) من نفس السورة"],["السادسة","المكثفة",7,"أول سورة يونس","الآية (52) من نفس السورة","الآية (93) من سورة التوبة","آخر نفس السورة","الآية (106) من سورة البقرة","الآية (202) من نفس السورة"],["السادسة","المكثفة",8,"الآية (53) من سورة يونس","آخر نفس السورة","أول سورة يونس","الآية (52) من نفس السورة","الآية (203) من سورة البقرة","حتى آخر نفس السورة"],["السادسة","المكثفة",9,"أول سورة هود","الآية (40) من نفس السورة","الآية (53) من سورة يونس","آخر نفس السورة","أول سورة آل عمران","الآية (132) من نفس السورة"],["السادسة","المكثفة",10,"الآية (41) من سورة هود","الآية (83) من نفس السورة","أول سورة هود","الآية (40) من نفس السورة","الآية (133) من سورة آل عمران","حتى آخر نفس السورة"],["السادسة","المكثفة",11,"الآية (84) من سورة هود","آخر نفس السورة","الآية (41) من سورة هود","الآية (83) من نفس السورة","سورة يس","سورة ص"],["السادسة","المكثفة",12,"أول سورة يوسف","الآية (52) من نفس السورة","الآية (84) من سورة هود","آخر نفس السورة","سورة الزمر","سورة غافر"],["السادسة","المكثفة",13,"الآية (53) من سورة يوسف","آخر نفس السورة","أول سورة يوسف","الآية (52) من نفس السورة","سورة فصلت","سورة الزخرف"],["السادسة","المكثفة",14," سورة الرعد"," سورة الرعد","الآية (53) من سورة يوسف","آخر نفس السورة","سورة الدخان","سورة الحجرات"],["السادسة","المكثفة",15,"سورة إبراهيم","سورة إبراهيم"," سورة الرعد"," سورة الرعد","سورة مريم","سورة طه"],["السادسة","المكثفة",16,"سورة الحجر","سورة الحجر","سورة إبراهيم","سورة إبراهيم","سورة الأنبياء","سورة الحج "],["السادسة","المكثفة",17,"أول سورة النحل","الآية (50) من نفس السورة","سورة الحجر","سورة الحجر","سورة المؤمنون","سورة النور"],["السادسة","المكثفة",18,"الآية (51) من سورة النحل","الآية (89) من نفس السورة","أول سورة النحل","الآية (50) من نفس السورة","سورة الفرقان","سورة الشعراء"],["السادسة","المكثفة",19,"الآية (90) من سورة النحل","آخر نفس السورة","الآية (51) من سورة النحل","الآية (89) من نفس السورة","سورة النمل","سورة القصص"],["السادسة","المكثفة",20,"أول سورة الإسراء","الآية (49) من نفس السورة","الآية (90) من سورة النحل","آخر نفس السورة","سورة العنكبوت","سورة السجدة"],["السادسة","المكثفة",21,"الآية (50) من سورة الإسراء","آخر نفس السورة","أول سورة الإسراء","الآية (49) من نفس السورة","سورة الأحزاب","سورة فاطر"],["السادسة","المكثفة",22,"أول سورة الكهف","الآية (50) من نفس السورة","سورة الأنفال","سورة هود","-","-"],["السادسة","المكثفة",23,"الآية (51) من سورة الكهف","آخر نفس السورة","سورة يوسف","سورة الكهف","-","-"],["السادسة","المكثفة",24,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"],["السابعة","المكثفة",1,"أول سورة النساء","الآية (23) من نفس السورة","-","-","سورة الملك","سورة المرسلات"],["السابعة","المكثفة",2,"الآية (24) من سورة النساء","الآية (57) من نفس السورة","أول سورة النساء","الآية (23) من نفس السورة","سورة النبأ","سورة الناس"],["السابعة","المكثفة",3,"الآية (58) من سورة النساء","الآية (87) من نفس السورة","الآية (24) من سورة النساء","الآية (57) من نفس السورة","سورة ق","سورة الحديد"],["السابعة","المكثفة",4,"الآية (88) من سورة النساء","الآية (113) من نفس السورة","الآية (58) من سورة النساء","الآية (87) من نفس السورة","سورة المجادلة","سورة التحريم"],["السابعة","المكثفة",5,"الآية (114) من سورة النساء","الآية (147) من نفس السورة","الآية (88) من سورة النساء","الآية (113) من نفس السورة","أول سورة البقرة","الآية (176) من نفس السورة"],["السابعة","المكثفة",6,"الآية (148) من سورة النساء","حتى آخر نفس السورة","الآية (114) من سورة النساء","الآية (147) من نفس السورة","الآية (177) من سورة البقرة","حتى آخر نفس السورة"],["السابعة","المكثفة",7,"أول سورة المائدة","الآية (26) من نفس السور","الآية (148) من سورة النساء","حتى آخر نفس السورة","سورة آل عمران","سورة آل عمران"],["السابعة","المكثفة",8,"الآية (27) من سورة المائدة","الآية (50) من نفس السورة","أول سورة المائدة","الآية (26) من نفس السور","سورة يس","سورة الزمر"],["السابعة","المكثفة",9,"الآية (51) من سورة المائدة","الآية (81) من نفس السورة","الآية (27) من سورة المائدة","الآية (50) من نفس السورة","سورة غافر","سورة الزخرف"],["السابعة","المكثفة",10,"الآية (82) من سورة المائدة","آخر نفس السورة","الآية (51) من سورة المائدة","الآية (81) من نفس السورة","سورة الدخان","سورة الحجرات"],["السابعة","المكثفة",11,"أول سورة الأنعام","الآية (58) من نفس السورة","الآية (82) من سورة المائدة","آخر نفس السورة","سورة مريم","سورة الأنبياء"],["السابعة","المكثفة",12,"الآية (59) من سورة الأنعام","الآية (94) من نفس السورة","أول سورة الأنعام","الآية (58) من نفس السورة"," سورة الحج","سورة النور"],["السابعة","المكثفة",13,"الآية (95) من سورة الأنعام","الآية (126) من نفس السورة","الآية (59) من سورة الأنعام","الآية (94) من نفس السورة","سورة الفرقان","سورة النمل"],["السابعة","المكثفة",14,"الآية (127) من سورة الأنعام","آخر نفس السورة","الآية (95) من سورة الأنعام","الآية (126) من نفس السورة","سورة القصص","سورة السجدة"],["السابعة","المكثفة",15,"أول سورة الأعراف","الآية (46) من نفس السورة","الآية (127) من سورة الأنعام","آخر نفس السورة","سورة الأحزاب","سورة فاطر"],["السابعة","المكثفة",16,"الآية (47) من سورة الأعراف","الآية (87) من نفس السورة.","أول سورة الأعراف","الآية (46) من نفس السورة","سورة الأنفال","سورة التوبة"],["السابعة","المكثفة",17,"الآية (88) من سورة الأعراف","الآية (141) من نفس السورة","الآية (47) من سورة الأعراف","الآية (87) من نفس السورة.","سورة يونس","سورة هود"],["السابعة","المكثفة",18,"الآية (142) من سورة الأعراف","الآية (170) من نفس السورة","الآية (88) من سورة الأعراف","الآية (141) من نفس السورة","سورة يوسف","سورة الحجر"],["السابعة","المكثفة",19,"الآية (171) من سورة الأعراف","آخر نفس السورة","الآية (142) من سورة الأعراف","الآية (170) من نفس السورة","سورة النحل","سورة الكهف"],["السابعة","المكثفة",20,"اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة","اختبار المحطة"]];
-
 const MANUAL="✎ كتابة يدوية (بدون حفظ)";
-const LS="plan_students_v1";
-let DATA={};
+const LS_LOCAL="plan_students_v1", LS_TOKEN="plan_token_v2", LS_CACHE="plan_cache_v2:";
+const ERR={BAD_LOGIN:"رقم التليفون أو كلمة السر غلط",LOCKED:"محاولات غلط كتير. استنى 15 دقيقة وجرّب تاني",PHONE_EXISTS:"الرقم ده مسجّل قبل كده — سجّل دخول",BAD_PHONE:"رقم التليفون غير صحيح",WEAK_PW:"كلمة السر لازم تكون 6 حروف أو أرقام على الأقل",BAD_CODE:"كود التسجيل غلط",UNAUTH:"انتهت الجلسة، سجّل الدخول تاني",SERVER:"حصل خطأ في السيرفر، جرّب تاني",NETWORK:"مفيش اتصال بالإنترنت أو بالسيرفر",TOO_MANY:"عدد المجموعات أو الطلاب أكبر من المسموح",BAD_DATA:"البيانات غير صالحة",BAD_REQUEST:"طلب غير صالح"};
+
+let DATA={},REV=0,TOKEN="",PHONE="",UNAME="";
 const $=id=>document.getElementById(id);
-const fill=(sel,items,val)=>{sel.innerHTML=items.map(x=>`<option>${esc(x)}</option>`).join("");if(val!=null)sel.value=val};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const fill=(sel,items,val)=>{sel.innerHTML=items.map(x=>`<option>${esc(x)}</option>`).join("");if(val!=null)sel.value=val};
 const idx=new Map(STAGE.map(r=>[r[0]+" "+r[1]+" "+r[2],r]));
 const clean=s=>String(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g," ").replace(/\s+/g," ").trim();
 const norm=s=>clean(s).toLowerCase();
-
-/* ---------- التخزين ---------- */
-function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const d=JSON.parse(s);if(d&&typeof d==="object"&&Object.keys(d).length)DATA=d}}catch(e){}
- if(!Object.keys(DATA).length)DATA={"مجموعتي":{teacher:"",days:"",time:"",students:[]}}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(DATA))}catch(e){}}
 const grp=()=>DATA[$("grp").value];
+function normPhone(s){s=String(s||"").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x6f0).replace(/[^\d]/g,"");
+ if(s.startsWith("00"))s=s.slice(2);if(s.startsWith("20")&&s.length===12)s="0"+s.slice(2);else if(s.length===10&&s[0]==="1")s="0"+s;return s}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 
-/* ---------- الخطة ---------- */
+/* ================= الاتصال بالسيرفر ================= */
+async function api(action,payload){
+ const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),30000);
+ try{
+  const res=await fetch(API_URL,{method:"POST",body:JSON.stringify(Object.assign({action,token:TOKEN},payload||{})),signal:ctrl.signal,redirect:"follow"});
+  return await res.json();
+ }catch(e){const x=new Error("NETWORK");x.network=true;throw x}
+ finally{clearTimeout(tm)}
+}
+const cacheKey=()=>LS_CACHE+PHONE;
+function cacheSave(){try{localStorage.setItem(cacheKey(),JSON.stringify({data:DATA,rev:REV}))}catch(e){}}
+function cacheLoad(){try{return JSON.parse(localStorage.getItem(cacheKey()))}catch(e){return null}}
+
+/* ================= الحفظ ================= */
+function loadLocal(){try{const s=localStorage.getItem(LS_LOCAL);if(s){const d=JSON.parse(s);if(d&&typeof d==="object"&&Object.keys(d).length)DATA=d}}catch(e){}
+ if(!Object.keys(DATA).length)DATA={"مجموعتي":{teacher:"",days:"",time:"",students:[]}}}
+let saveTimer=null,saving=false,dirty=false;
+function setSync(s,m){const el=$("sync");el.dataset.s=s;el.textContent=m;$("offline").hidden=s!=="err"}
+function persist(){
+ if(!CLOUD){try{localStorage.setItem(LS_LOCAL,JSON.stringify(DATA))}catch(e){}return}
+ cacheSave();dirty=true;setSync("pending","⏳ غير محفوظ");clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700)}
+async function doSave(){
+ if(saving||!dirty)return;saving=true;dirty=false;setSync("saving","جارِ الحفظ…");
+ try{
+  const r=await api("save",{baseRev:REV,data:DATA});
+  if(r.ok){REV=r.rev;cacheSave();setSync("ok","✓ تم الحفظ")}
+  else if(r.error==="CONFLICT"){saving=false;await onConflict();return}
+  else if(r.error==="UNAUTH"){saving=false;kickOut(ERR.UNAUTH);return}
+  else{dirty=true;setSync("err","⚠ لم يتم الحفظ");toast(ERR[r.error]||ERR.SERVER);setTimeout(()=>{saving=false;doSave()},15000);return}
+ }catch(e){dirty=true;setSync("err","⚠ غير متصل");setTimeout(()=>{saving=false;doSave()},12000);return}
+ saving=false;if(dirty)doSave();
+}
+async function onConflict(){
+ toast("البيانات اتعدّلت من جهاز تاني — بحمّل آخر نسخة");
+ dirty=false;try{await pullData(true)}catch(e){setSync("err","⚠ غير متصل")}
+}
+async function pullData(silent){
+ if(!CLOUD||saving||dirty)return;
+ const cur={g:$("grp").value,s:$("stu").value};
+ const r=await api("getData");
+ if(!r.ok){if(r.error==="UNAUTH")kickOut(ERR.UNAUTH);else if(!silent)toast(ERR[r.error]||ERR.SERVER);return}
+ DATA=r.data;REV=r.rev;cacheSave();setSync("ok","✓ محدّث");lastPull=Date.now();
+ fill($("grp"),Object.keys(DATA),cur.g in DATA?cur.g:Object.keys(DATA)[0]);onGroup();
+ if([...$("stu").options].some(o=>o.value===cur.s))$("stu").value=cur.s;render();
+}
+let lastPull=Date.now();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&CLOUD&&!$("app").hidden&&Date.now()-lastPull>60000)pullData(true).catch(()=>{})});
+window.addEventListener("beforeunload",e=>{if(CLOUD&&(dirty||saving)){e.preventDefault();e.returnValue=""}});
+
+/* ================= الدخول والخروج ================= */
+let mode="login",needCode=false;
+function setAuthMode(m){mode=m;const reg=m==="register";
+ $("aTabLogin").setAttribute("aria-selected",!reg);$("aTabReg").setAttribute("aria-selected",reg);
+ $("aNameW").hidden=!reg;$("aPw2W").hidden=!reg;$("aCodeW").hidden=!(reg&&needCode);
+ $("aSubmit").textContent=reg?"إنشاء الحساب":"دخول";$("aFoot").hidden=reg;
+ $("aPw").autocomplete=reg?"new-password":"current-password";$("aErr").textContent=""}
+$("aTabLogin").onclick=()=>setAuthMode("login");$("aTabReg").onclick=()=>setAuthMode("register");
+$("aShow").onclick=()=>{const p=$("aPw"),show=p.type==="password";p.type=show?"text":"password";$("aPw2").type=p.type;$("aShow").textContent=show?"إخفاء":"إظهار"};
+function showAuth(msg){$("boot").hidden=true;$("app").hidden=true;$("auth").hidden=false;$("aErr").textContent=msg||"";
+ api("info").then(r=>{if(r.ok){needCode=!!r.requiresCode;setAuthMode(mode)}}).catch(()=>{})}
+$("aForm").addEventListener("submit",async e=>{
+ e.preventDefault();const err=m=>{$("aErr").textContent=m},btn=$("aSubmit");err("");
+ const phone=normPhone($("aPhone").value),pw=$("aPw").value;
+ if(!/^\d{8,15}$/.test(phone))return err(ERR.BAD_PHONE);
+ if(!pw)return err("اكتب كلمة السر");
+ if(mode==="register"){if(pw.length<6)return err(ERR.WEAK_PW);if(pw!==$("aPw2").value)return err("كلمتا السر مش متطابقتين")}
+ btn.disabled=true;const old=btn.textContent;btn.textContent="لحظة…";
+ try{
+  const r=await api(mode,{phone,password:pw,name:$("aName").value,code:$("aCode").value});
+  if(!r.ok)return err(ERR[r.error]||ERR.SERVER);
+  TOKEN=r.token;PHONE=r.phone;UNAME=r.name||"";DATA=r.data;REV=r.rev;
+  try{localStorage.setItem(LS_TOKEN,JSON.stringify({token:TOKEN,phone:PHONE}))}catch(x){}
+  $("aPw").value=$("aPw2").value="";cacheSave();startApp();
+ }catch(x){err(ERR.NETWORK)}
+ finally{btn.disabled=false;btn.textContent=old}
+});
+function clearSession(){TOKEN="";try{localStorage.removeItem(LS_TOKEN);if(PHONE)localStorage.removeItem(cacheKey())}catch(e){}DATA={};REV=0;dirty=false;saving=false;clearTimeout(saveTimer)}
+function kickOut(msg){clearSession();PHONE="";setAuthMode("login");showAuth(msg)}
+$("logout").onclick=async()=>{if(dirty||saving){await doSave().catch(()=>{})}try{await api("logout")}catch(e){}const p=PHONE;clearSession();PHONE="";setAuthMode("login");showAuth("");$("aPhone").value=p};
+$("pwBtn").onclick=async()=>{const o=$("pwOld").value,n=$("pwNew").value;if(n.length<6)return toast(ERR.WEAK_PW);if(n!==$("pwNew2").value)return toast("كلمتا السر مش متطابقتين");
+ try{const r=await api("changePassword",{oldPassword:o,newPassword:n});if(r.ok){toast("تم تغيير كلمة السر ✓");$("pwOld").value=$("pwNew").value=$("pwNew2").value=""}else toast(r.error==="BAD_LOGIN"?"كلمة السر الحالية غلط":(ERR[r.error]||ERR.SERVER))}catch(e){toast(ERR.NETWORK)}};
+$("syncNow").onclick=async()=>{if(dirty||saving)return toast("استنى لحد ما الحفظ يخلص");try{await pullData();toast("تم التحديث من الشيت ✓")}catch(e){toast(ERR.NETWORK)}};
+
+/* ================= بدء التطبيق ================= */
+function startApp(){
+ $("boot").hidden=true;$("auth").hidden=true;$("app").hidden=false;
+ $("acctCard").hidden=!CLOUD;$("localCard").hidden=CLOUD;$("connectCard").hidden=CLOUD;$("localBanner").hidden=CLOUD;$("apiOff").hidden=!(CLOUD&&!API_URL_FILE);
+ $("sync").hidden=!CLOUD;$("uphone").hidden=!CLOUD;
+ if(CLOUD){$("uphone").textContent=PHONE;$("acPhone").textContent=PHONE;$("acName").textContent=UNAME?"("+UNAME+")":"";setSync("ok","✓ متصل")}
+ initControls();showTab("plan");
+ if(!Object.values(DATA).some(g=>g.students.length)){if(CLOUD){showTab("students");$("bulkCard").open=true}}
+}
+async function boot(){
+ if(!CLOUD){loadLocal();startApp();return}
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(LS_TOKEN))}catch(e){}
+ if(saved&&saved.token){
+  TOKEN=saved.token;PHONE=saved.phone||"";
+  try{
+   const r=await api("getData");
+   if(r.ok){PHONE=r.phone;UNAME=r.name||"";DATA=r.data;REV=r.rev;cacheSave();startApp();return}
+   clearSession();PHONE="";
+  }catch(e){
+   const c=cacheLoad();
+   if(c){DATA=c.data;REV=c.rev;startApp();setSync("err","⚠ غير متصل");return}
+  }
+ }
+ showAuth("");
+}
+
+/* ================= ربط الشيت من الإعدادات ================= */
+$("apiConnect").onclick=()=>{const u=$("apiUrl").value.trim();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s/]+\/(exec|dev)$/.test(u)){toast("الرابط غير صحيح — لازم يبدأ بـ script.google.com/macros/s/ وينتهي بـ /exec");return}
+ try{localStorage.setItem("plan_api_url",u)}catch(e){toast("المتصفح مانع الحفظ");return}location.reload()};
+$("apiOff").onclick=()=>{if(!confirm("هيتم فصل الربط وتسجيل الخروج من الجهاز ده. البيانات في الشيت مش هتتأثر. متأكد؟"))return;
+ try{localStorage.removeItem("plan_api_url");localStorage.removeItem(LS_TOKEN)}catch(e){}location.reload()};
+$("goConnect").onclick=()=>{showTab("settings");setTimeout(()=>$("connectCard").scrollIntoView({behavior:"smooth"}),50)};
+
+/* ================= التبويبات ================= */
+function showTab(t){
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+ ["plan","students","settings"].forEach(n=>$("tab-"+n).hidden=n!==t);
+ if(t==="plan")refit();if(t==="students")drawList();if(t==="settings")drawSettings();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ================= الخطة ================= */
 function initControls(){
  fill($("mah"),[...new Set(STAGE.map(r=>r[0]))],"الأولى");
  fill($("spd"),[...new Set(STAGE.map(r=>r[1]))],"الأولى");
@@ -209,11 +489,13 @@ function refreshStudents(keep){
 function onGroup(){
  if(!(($("grp").value) in DATA))fill($("grp"),Object.keys(DATA));
  const g=grp();$("ginfo").textContent=[g.teacher,g.days,g.time].filter(Boolean).join(" — ");
- refreshStudents();if(!$("mgr").hidden)drawMgr();
+ $("grpCount").textContent=`${g.students.length} طالب`;
+ refreshStudents();
+ if(!$("tab-students").hidden)drawList();if(!$("tab-settings").hidden)drawSettings();
 }
 function render(){
  const g=grp(),man=$("stu").value===MANUAL;
- $("manBox").hidden=!man;$("manBox").style.display=man?"flex":"none";
+ $("manBox").hidden=!man;
  const s=man?[$("manCode").value.trim(),$("manName").value.trim()]:g.students.find(x=>x[1]===$("stu").value);
  $("pName").textContent=s?s[1]:"";$("pCode").textContent=s?s[0]:"";$("pMon").textContent=$("mon").value;
  const m=$("mah").value,sp=$("spd").value,c1=+$("c1").value||0,c2=+$("c2").value||0;
@@ -230,10 +512,10 @@ $("grp").addEventListener("change",onGroup);
 /* مجلس بداية الحفظ بيحرّك مجلس بداية المراجعة، والعكس لأ */
 $("c1").addEventListener("input",()=>{$("c2").value=$("c1").value;render()});
 ["manName","manCode"].forEach(i=>$(i).addEventListener("input",render));
-$("print").onclick=()=>{const s=$("stu").value;if(s.startsWith("—")){alert("اختر الطالب أولًا");return}
- if(s===MANUAL&&!$("manName").value.trim()){alert("اكتب اسم الطالب");return}window.print()};
+$("print").onclick=()=>{const s=$("stu").value;if(s.startsWith("—")){toast("اختر الطالب أولًا");return}
+ if(s===MANUAL&&!$("manName").value.trim()){toast("اكتب اسم الطالب");return}window.print()};
 
-/* ---------- تحليل القائمة الملصوقة ---------- */
+/* ================= تحليل القائمة الملصوقة ================= */
 function parseStudents(text){
  const out=[];
  for(const raw of String(text).split(/\r?\n/)){
@@ -261,78 +543,89 @@ function bulkPreview(){
  $("bulkAdd").disabled=!ok;
 }
 
-/* ---------- تراجع ---------- */
+/* ================= تراجع ================= */
 let undoSnap=null;
-function snap(msg){undoSnap=JSON.stringify(DATA);$("undoMsg").textContent=msg;$("undoBar").hidden=false}
-$("undoBtn").onclick=()=>{if(!undoSnap)return;DATA=JSON.parse(undoSnap);undoSnap=null;$("undoBar").hidden=true;saveLocal();
- const keep=$("stu").value;onGroup();refreshStudents(keep)};
-function changed(keep){saveLocal();refreshStudents(keep!=null?keep:$("stu").value);drawMgr()}
+let undoT;function snap(msg){undoSnap=JSON.stringify(DATA);$("undoMsg").textContent=msg;$("undoBar").hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$("undoBar").hidden=true},15000)}
+$("undoBtn").onclick=()=>{if(!undoSnap)return;const g=$("grp").value,keep=$("stu").value;DATA=JSON.parse(undoSnap);undoSnap=null;$("undoBar").hidden=true;persist();
+ fill($("grp"),Object.keys(DATA),g in DATA?g:Object.keys(DATA)[0]);onGroup();refreshStudents(keep);drawList()};
+function changed(keep){persist();$("grpCount").textContent=`${grp().students.length} طالب`;refreshStudents(keep!=null?keep:$("stu").value);drawList()}
 
-/* ---------- إدارة الطلاب ---------- */
-function drawMgr(){
- const gn=$("grp").value,g=DATA[gn];$("mgName").textContent=gn;$("mgCount").textContent=`(${g.students.length} طالب)`;
- let h=g.students.map((s,i)=>`<tr data-i="${i}"><td class="ck"><input type="checkbox" class="sel"></td>
-  <td class="cd"><input data-c="0" placeholder="الكود" inputmode="numeric" value="${esc(s[0])}"></td>
-  <td class="nm"><input data-c="1" placeholder="الاسم" value="${esc(s[1])}"></td>
-  <td class="ph"><input data-c="2" placeholder="الهاتف" inputmode="tel" value="${esc(s[2]||"")}"></td>
-  <td class="x"><button class="del" data-a="del" title="حذف">✕</button></td></tr>`).join("");
- h+=`<tr class="new"><td class="ck"></td><td class="cd"><input id="nCode" placeholder="كود (اختياري)" inputmode="numeric"></td><td class="nm"><input id="nName" placeholder="اسم طالب جديد"></td><td class="ph"><input id="nPhone" placeholder="الهاتف (اختياري)" inputmode="tel"></td><td class="x ad"><button data-a="add">+ إضافة</button></td></tr>`;
- $("mgRows").innerHTML=h;$("selAll").checked=false;updSel();bulkPreview();
+/* ================= تبويب الطلاب ================= */
+function drawList(){
+ const g=grp();$("stuCount").textContent=`(${g.students.length})`;
+ $("list").innerHTML=g.students.map((s,i)=>`<div class="srow" data-i="${i}"><div class="ck"><input type="checkbox" class="sel"></div>
+  <div class="cd"><input class="ltr" data-c="0" placeholder="الكود" inputmode="numeric" value="${esc(s[0])}"></div>
+  <div class="nm"><input data-c="1" placeholder="الاسم" value="${esc(s[1])}"></div>
+  <div class="ph"><input class="ltr" data-c="2" placeholder="الهاتف" inputmode="tel" value="${esc(s[2]||"")}"></div>
+  <div class="x"><button data-a="del" title="حذف" aria-label="حذف">✕</button></div></div>`).join("");
+ $("selAll").checked=false;$("emptyMsg").hidden=g.students.length>0;applyFilter();bulkPreview();
 }
-function updSel(){const n=document.querySelectorAll("#mgRows .sel:checked").length;
+function applyFilter(){
+ const q=norm($("q").value);
+ document.querySelectorAll("#list .srow").forEach(r=>{
+  const s=grp().students[+r.dataset.i];
+  r.hidden=!!q&&!(norm(s[0]).includes(q)||norm(s[1]).includes(q)||norm(s[2]||"").includes(q))});
+ updSel();
+}
+function updSel(){const n=document.querySelectorAll("#list .srow:not([hidden]) .sel:checked").length;
  $("delSel").textContent=`حذف المحدد (${n})`;$("delSel").disabled=!n}
-$("mgrBtn").onclick=()=>{const m=$("mgr");m.hidden=!m.hidden;if(!m.hidden)drawMgr()};
-$("mgRows").addEventListener("change",e=>{
- const el=e.target,tr=el.closest("tr");if(!tr)return;
+$("q").addEventListener("input",applyFilter);
+$("list").addEventListener("change",e=>{
+ const el=e.target,row=el.closest(".srow");if(!row)return;
  if(el.classList.contains("sel")){updSel();return}
- if(tr.classList.contains("new")||el.dataset.c==null)return;
- const g=grp(),i=+tr.dataset.i,c=+el.dataset.c,old=g.students[i][1];
- let val=el.value.trim();
- if(c===1){if(!val){alert("الاسم مطلوب");el.value=old;return}
-  if(g.students.some((s,j)=>j!==i&&norm(s[1])===norm(val))){alert("الاسم ده موجود قبل كده في المجموعة");el.value=old;return}}
- g.students[i][c]=val;saveLocal();
+ if(el.dataset.c==null)return;
+ const g=grp(),i=+row.dataset.i,c=+el.dataset.c,old=g.students[i][1];let val=el.value.trim();
+ if(c===1){if(!val){toast("الاسم مطلوب");el.value=old;return}
+  if(g.students.some((s,j)=>j!==i&&norm(s[1])===norm(val))){toast("الاسم ده موجود قبل كده في المجموعة");el.value=old;return}}
+ g.students[i][c]=val;persist();
  const cur=$("stu").value;refreshStudents(c===1&&cur===old?val:cur);
 });
-$("mgRows").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;const g=grp(),tr=b.closest("tr");
- if(b.dataset.a==="del"){const i=+tr.dataset.i;snap(`تم حذف «${g.students[i][1]}»`);const cur=$("stu").value,nm=g.students[i][1];
-  g.students.splice(i,1);changed(cur===nm?"":cur)}
- if(b.dataset.a==="add"){const code=$("nCode").value.trim(),name=clean($("nName").value),ph=$("nPhone").value.trim();
-  if(!name){alert("اكتب اسم الطالب");return}
-  if(g.students.some(s=>norm(s[1])===norm(name))){alert("الاسم ده موجود قبل كده في المجموعة");return}
-  g.students.push([code,name,ph]);changed();setTimeout(()=>$("nName")&&$("nName").focus(),0)}
-});
-$("mgRows").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest("tr.new"))$("mgRows").querySelector('button[data-a="add"]').click()});
-$("selAll").onchange=()=>{document.querySelectorAll("#mgRows .sel").forEach(c=>c.checked=$("selAll").checked);updSel()};
-$("delSel").onclick=()=>{const g=grp(),rows=[...document.querySelectorAll("#mgRows .sel:checked")].map(c=>+c.closest("tr").dataset.i);
+$("list").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||b.dataset.a!=="del")return;
+ const g=grp(),i=+b.closest(".srow").dataset.i,nm=g.students[i][1],cur=$("stu").value;
+ snap(`تم حذف «${nm}»`);g.students.splice(i,1);changed(cur===nm?"":cur)});
+$("nAdd").onclick=()=>{const g=grp(),code=$("nCode").value.trim(),name=clean($("nName").value),ph=$("nPhone").value.trim();
+ if(!name){toast("اكتب اسم الطالب");return}
+ if(g.students.some(s=>norm(s[1])===norm(name))){toast("الاسم ده موجود قبل كده في المجموعة");return}
+ g.students.push([code,name,ph]);$("nCode").value=$("nName").value=$("nPhone").value="";changed();$("nName").focus();toast("تمت الإضافة ✓")};
+$("newRow").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("nAdd").click()}});
+$("selAll").onchange=()=>{document.querySelectorAll("#list .srow:not([hidden]) .sel").forEach(c=>c.checked=$("selAll").checked);updSel()};
+$("delSel").onclick=()=>{const g=grp(),rows=[...document.querySelectorAll("#list .srow:not([hidden]) .sel:checked")].map(c=>+c.closest(".srow").dataset.i);
  if(!rows.length)return;snap(`تم حذف ${rows.length} طالب`);const cur=$("stu").value;
  const gone=new Set(rows.map(i=>g.students[i][1]));g.students=g.students.filter((_,i)=>!rows.includes(i));changed(gone.has(cur)?"":cur)};
 $("bulkTxt").addEventListener("input",bulkPreview);
 $("bulkAdd").onclick=()=>{const g=grp(),list=parseStudents($("bulkTxt").value),have=new Set(g.students.map(s=>norm(s[1])));
  const add=[];for(const s of list){const k=norm(s[1]);if(!have.has(k)){have.add(k);add.push(s)}}
- if(!add.length)return;snap(`تمت إضافة ${add.length} طالب`);g.students.push(...add);$("bulkTxt").value="";changed()};
+ if(!add.length)return;snap(`تمت إضافة ${add.length} طالب`);g.students.push(...add);$("bulkTxt").value="";changed();$("bulkCard").open=false};
 $("copyList").onclick=async()=>{const txt=grp().students.map(s=>s.join("\t")).join("\n");
  try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove()}
- alert("تم نسخ قائمة الطلاب ("+grp().students.length+")")};
+ toast("تم نسخ قائمة الطلاب ("+grp().students.length+")")};
 
-/* ---------- المجموعات والنسخ الاحتياطي ---------- */
-$("gNew").onclick=()=>{const n=clean(prompt("اسم المجموعة الجديدة:")||"");if(!n)return;if(DATA[n]){alert("الاسم موجود");return}
- DATA[n]={teacher:"",days:"",time:"",students:[]};saveLocal();fill($("grp"),Object.keys(DATA),n);onGroup();drawMgr()};
-$("gRen").onclick=()=>{const o=$("grp").value,n=clean(prompt("الاسم الجديد:",o)||"");if(!n||n===o)return;if(DATA[n]){alert("الاسم موجود");return}
- const nd={};for(const k in DATA)nd[k===o?n:k]=DATA[k];DATA=nd;saveLocal();fill($("grp"),Object.keys(DATA),n);onGroup();drawMgr()};
-$("gDel").onclick=()=>{const o=$("grp").value;if(Object.keys(DATA).length<2){alert("لازم تفضل مجموعة واحدة على الأقل");return}
- snap(`تم حذف المجموعة «${o}»`);delete DATA[o];saveLocal();fill($("grp"),Object.keys(DATA));onGroup();drawMgr()};
+/* ================= تبويب الإعدادات ================= */
+function drawSettings(){
+ const cur=$("grp").value;
+ $("chips").innerHTML=Object.keys(DATA).map(n=>`<button class="chip" data-g="${esc(n)}" aria-pressed="${n===cur}">${esc(n)} (${DATA[n].students.length})</button>`).join("");
+ if(CLOUD)$("syncInfo").textContent="";
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;fill($("grp"),Object.keys(DATA),b.dataset.g);onGroup()});
+function afterGroupChange(sel){persist();fill($("grp"),Object.keys(DATA),sel);onGroup()}
+$("gNew").onclick=()=>{const n=clean(prompt("اسم المجموعة الجديدة:")||"");if(!n)return;if(DATA[n]){toast("الاسم موجود");return}
+ DATA[n]={teacher:"",days:"",time:"",students:[]};afterGroupChange(n)};
+$("gRen").onclick=()=>{const o=$("grp").value,n=clean(prompt("الاسم الجديد:",o)||"");if(!n||n===o)return;if(DATA[n]){toast("الاسم موجود");return}
+ const nd={};for(const k in DATA)nd[k===o?n:k]=DATA[k];DATA=nd;afterGroupChange(n)};
+$("gDel").onclick=()=>{const o=$("grp").value;if(Object.keys(DATA).length<2){toast("لازم تفضل مجموعة واحدة على الأقل");return}
+ if(!confirm(`حذف المجموعة «${o}» وكل طلابها؟ (تقدر تتراجع بعدها)`))return;
+ snap(`تم حذف المجموعة «${o}»`);delete DATA[o];afterGroupChange(Object.keys(DATA)[0])};
 $("bkExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,1)],{type:"application/json"}));a.download="نسخة-الطلاب.json";a.click()};
 $("bkImp").onclick=()=>$("bkFile").click();
 $("bkFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());
- if(!d||typeof d!=="object"||!Object.values(d).every(g=>Array.isArray(g.students)))throw 0;
- if(!confirm("هيتم استبدال بياناتك الحالية بالنسخة دي. متأكد؟"))return;snap("تم استيراد النسخة");DATA=d;saveLocal();fill($("grp"),Object.keys(DATA));onGroup();drawMgr()}catch(x){alert("الملف ده مش نسخة صالحة")}e.target.value=""};
+ if(!d||typeof d!=="object"||!Object.keys(d).length||!Object.values(d).every(g=>g&&Array.isArray(g.students)))throw 0;
+ if(!confirm("هيتم استبدال بياناتك الحالية بالنسخة دي. متأكد؟"))return;snap("تم استيراد النسخة");DATA=d;afterGroupChange(Object.keys(DATA)[0]);toast("تم الاستيراد ✓")}catch(x){toast("الملف ده مش نسخة صالحة")}e.target.value=""};
 
-/* ---------- ضبط حجم المعاينة (موبايل / تدوير الشاشة) ---------- */
+/* ================= ضبط حجم المعاينة (موبايل / تدوير الشاشة) ================= */
 let lastW=0;
-function fitSheet(){const w=$("sheetWrap"),s=$("sheet");if(!w||!s)return;
- s.style.transform="none";const avail=w.parentElement.clientWidth||document.documentElement.clientWidth;
- const k=Math.min(1,avail/s.offsetWidth);
+function fitSheet(){const w=$("sheetWrap"),s=$("sheet");if(!w||!s)return;const avail=w.clientWidth;if(!avail)return;
+ s.style.transform="none";const k=Math.min(1,avail/s.offsetWidth);
  s.style.transformOrigin="top right";s.style.transform=k<1?`scale(${k})`:"none";w.style.height=(s.offsetHeight*k+24)+"px";lastW=avail}
 const refit=()=>{fitSheet();setTimeout(fitSheet,120);setTimeout(fitSheet,450)};
 window.addEventListener("resize",refit);window.addEventListener("orientationchange",refit);window.addEventListener("load",refit);window.addEventListener("pageshow",refit);
@@ -340,8 +633,6 @@ if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if
 if(window.ResizeObserver)new ResizeObserver(()=>{if(Math.abs(document.body.clientWidth-lastW)>1)fitSheet()}).observe(document.body);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSheet);
 
-loadLocal();initControls();refit();
-if(!Object.values(DATA).some(g=>g.students.length)){$("mgr").hidden=false;drawMgr()}
-
+boot();
 </script>
 </body></html>
