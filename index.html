@@ -323,7 +323,7 @@ th,.lab{background:var(--light);font-weight:600}
    الأسهل: افتح الصفحة ← الإعدادات ← الصق الرابط في «ربط بالشيت» (من غير ما تعدّل الملف).
    أو حطه هنا في API_URL_FILE (بيبدأ بـ https://script.google.com/macros/s/ وبينتهي بـ /exec) علشان كل اللي يفتحوا الصفحة يتوصلوا بيه.
    فاضي في الاتنين = وضع محلي (من غير تسجيل دخول، والبيانات على الجهاز بس). */
-const API_URL_FILE = "";
+const API_URL_FILE = "https://script.google.com/macros/s/AKfycbwDYnGlDJFvJ7oP5SNGlu-5L0mb4Yr5Af23lBWkWveZGLEovlx7coPqwr8ao2Sjh1JT/exec";
 let API_URL=API_URL_FILE;try{if(!API_URL)API_URL=localStorage.getItem("plan_api_url")||""}catch(e){}
 
 const CLOUD=!!API_URL;
